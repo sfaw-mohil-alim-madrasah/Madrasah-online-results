@@ -3,46 +3,255 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>দাখিল ৮ম শ্রেণি ফলাফল | সূফী ফতেহ আলী ওয়াইসী মহিলা আলিম মাদ্রাসা</title>
+  <title>অনলাইন ফলাফল | সূফী ফতেহ আলী ওয়াইসী মহিলা আলিম মাদ্রাসা</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --primary: #14532d; --danger: #dc2626; --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --text: #0f172a; --muted: #475569; }
+    :root {
+      --primary: #14532d;
+      --primary-hover: #166534;
+      --danger: #dc2626;
+      --warn: #b45309;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Noto Sans Bengali", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 16px; }
-    .container { max-width: 960px; margin: 0 auto; }
-    header { background: var(--card); border: 1px solid var(--border); border-top: 5px solid var(--primary); border-radius: 12px; padding: 20px; text-align: center; margin-bottom: 14px; }
-    header h1 { font-size: 1.45rem; margin-bottom: 4px; }
-    header p { color: var(--muted); font-size: 0.95rem; }
-    header .exam-title { margin-top: 8px; font-weight: 700; color: var(--primary); }
-    .db-badge { display: inline-block; margin-top: 8px; font-size: 0.8rem; padding: 3px 10px; border-radius: 999px; background: #dcfce7; color: #166534; font-weight: 600; }
-    .controls { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
-    .controls input, .controls select { font-family: inherit; font-size: 0.95rem; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; }
-    .controls input { flex: 1 1 240px; }
-    .controls select { flex: 1 1 200px; background: #fff; }
-    .btn { font-family: inherit; font-size: 0.92rem; font-weight: 600; padding: 10px 16px; border: none; border-radius: 8px; cursor: pointer; background: var(--primary); color: #fff; }
-    .btn.secondary { background: #334155; }
-    .highlight-card { display: none; background: var(--card); border: 2px solid var(--primary); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-    .highlight-card.show { display: block; }
-    .highlight-card.fail-card { border-color: var(--danger); }
-    .highlight-card h3 { margin-bottom: 10px; color: var(--primary); }
-    .highlight-card.fail-card h3 { color: var(--danger); }
-    .card-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
-    .detail-item { background: var(--bg); padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; }
-    .detail-item small { display: block; color: var(--muted); font-size: 0.8rem; }
-    .section-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; overflow-x: auto; }
-    .section-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; color: var(--primary); }
-    .section-title.danger { color: var(--danger); }
-    table { width: 100%; border-collapse: collapse; min-width: 500px; }
-    th, td { border: 1px solid #e2e8f0; padding: 9px 10px; text-align: center; font-size: 0.93rem; }
-    th { background: #0f172a; color: #fff; }
-    td.name-col { text-align: left; font-weight: 600; }
-    tr:nth-child(even) { background: #f8fafc; }
-    .gpa-pass { color: #15803d; font-weight: 700; }
-    .gpa-fail { color: var(--danger); font-weight: 700; }
-    .empty-msg { text-align: center; padding: 28px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; color: var(--muted); }
-    @media print { .controls, .highlight-card, .db-badge { display: none !important; } }
+
+    body {
+      font-family: "Noto Sans Bengali", "SolaimanLipi", "Kalpurush", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 6px solid var(--primary);
+      border-radius: 14px;
+      padding: 22px 18px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    header h1 {
+      font-size: 1.38rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    header .portal-title {
+      margin-top: 10px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .search-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    .form-group input,
+    .form-group select {
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      outline: none;
+      width: 100%;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.14);
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 700;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover { background: var(--primary-hover); }
+
+    .btn.secondary {
+      background: #475569;
+      font-size: 0.92rem;
+      padding: 10px 16px;
+      width: auto;
+    }
+
+    .btn.print-btn {
+      background: #0f172a;
+      font-size: 0.92rem;
+      padding: 10px 16px;
+      width: auto;
+    }
+
+    .result-card {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      margin-bottom: 16px;
+    }
+
+    .result-card.show { display: block; }
+    .result-card.consideration { border-color: var(--warn); }
+
+    .result-header {
+      text-align: center;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+
+    .result-header h2 {
+      font-size: 1.35rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .badge-pass { background: #dcfce7; color: #166534; }
+    .badge-warn { background: #fef3c7; color: #92400e; }
+
+    .result-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+    }
+
+    .result-table th,
+    .result-table td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 12px;
+      font-size: 0.96rem;
+      text-align: left;
+    }
+
+    .result-table th {
+      background: #f8fafc;
+      color: var(--muted);
+      width: 44%;
+      font-weight: 600;
+    }
+
+    .result-table td {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .gpa-pass { color: #15803d !important; font-size: 1.08rem; }
+    .gpa-fail { color: var(--danger) !important; font-size: 1.08rem; }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .message-box {
+      display: none;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .message-box.show { display: block; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 420px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; display: block; }
+      .search-box, .card-actions, .message-box { display: none !important; }
+      header, .result-card { box-shadow: none; }
+    }
   </style>
 </head>
 <body>
@@ -50,30 +259,93 @@
     <header>
       <h1>সূফী ফতেহ আলী ওয়াইসী মহিলা আলিম মাদ্রাসা</h1>
       <p>মল্লিক সোবহান, লোহাগাড়া, চট্টগ্রাম।</p>
-      <div class="exam-title">দাখিল ৮ম শ্রেণি - চূড়ান্ত ফলাফল ও মেধাতালিকা | মোট নম্বর: ১০৫০</div>
-      <div id="dbStatus" class="db-badge">ডেটা লোড হচ্ছে...</div>
+      <div class="portal-title">অনলাইন ফলাফল পোর্টাল (চূড়ান্ত ফলাফল)</div>
     </header>
 
-    <div class="controls">
-      <input type="text" id="searchInput" placeholder="রোল নম্বর (যেমন: ১ বা 1) অথবা নাম লিখে খুঁজুন..." autocomplete="off" />
-      <select id="categoryFilter">
-        <option value="all">সকল তালিকা (৬১ জন)</option>
-        <option value="১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)">১. মেধাতালিকা (১৯ জন)</option>
-        <option value="২. ১ম বিবেচনা">২. ১ম বিবেচনা (১০ জন)</option>
-        <option value="৩. ২য় বিবেচনা">৩. ২য় বিবেচনা (১৫ জন)</option>
-        <option value="৪. ৩য় বিবেচনা">৪. ৩য় বিবেচনা (৫ জন)</option>
-        <option value="৫. বিশেষ বিবেচনা">৫. বিশেষ বিবেচনা (১২ জন)</option>
-      </select>
-      <button class="btn secondary" onclick="resetFilters()">রিসেট</button>
-      <button class="btn" onclick="window.print()">প্রিন্ট</button>
+    <form class="search-box" onsubmit="searchResult(event)">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="yearSelect">পরীক্ষার সাল</label>
+          <select id="yearSelect">
+            <option value="2026" selected>২০২৬</option>
+            <option value="2025">২০২৫</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="classSelect">শ্রেণি</label>
+          <select id="classSelect">
+            <option value="class6">দাখিল ৬ষ্ঠ শ্রেণি</option>
+            <option value="class7">দাখিল ৭ম শ্রেণি</option>
+            <option value="class8" selected>দাখিল ৮ম শ্রেণি</option>
+            <option value="class9">দাখিল ৯ম শ্রেণি</option>
+            <option value="class10">দাখিল ১০ম শ্রেণি</option>
+          </select>
+        </div>
+
+        <div class="form-group full">
+          <label for="rollInput">রোল নম্বর</label>
+          <input
+            type="text"
+            id="rollInput"
+            placeholder="রোল নম্বর লিখুন (যেমন: ১ বা 1)"
+            inputmode="numeric"
+            autocomplete="off"
+          />
+        </div>
+      </div>
+
+      <button type="submit" class="btn">ফলাফল দেখুন</button>
+    </form>
+
+    <div id="errorBox" class="message-box"></div>
+
+    <div id="resultCard" class="result-card">
+      <div class="result-header">
+        <h2 id="studentName"></h2>
+        <span id="statusBadge" class="status-badge"></span>
+      </div>
+
+      <table class="result-table">
+        <tr>
+          <th>পরীক্ষার সাল</th>
+          <td id="studentYear"></td>
+        </tr>
+        <tr>
+          <th>শ্রেণি</th>
+          <td id="studentClass"></td>
+        </tr>
+        <tr>
+          <th>রোল নম্বর</th>
+          <td id="studentRoll"></td>
+        </tr>
+        <tr>
+          <th>অর্জিত ক্রম (মেধাস্থান)</th>
+          <td id="studentMerit"></td>
+        </tr>
+        <tr>
+          <th>মোট প্রাপ্ত নম্বর (১০৫০)</th>
+          <td id="studentTotal"></td>
+        </tr>
+        <tr>
+          <th>GPA</th>
+          <td id="studentGpa"></td>
+        </tr>
+        <tr>
+          <th>তালিকার ধরন</th>
+          <td id="studentCategory"></td>
+        </tr>
+      </table>
+
+      <div class="card-actions">
+        <button type="button" class="btn print-btn" onclick="window.print()">ফলাফল প্রিন্ট / PDF</button>
+        <button type="button" class="btn secondary" onclick="clearSearch()">নতুন সার্চ</button>
+      </div>
     </div>
 
-    <div id="rollResultCard" class="highlight-card">
-      <h3 id="cardHeading"></h3>
-      <div class="card-details" id="cardDetails"></div>
-    </div>
-
-    <div id="tablesContainer"></div>
+    <footer>
+      সূফী ফতেহ আলী ওয়াইসী মহিলা আলিম মাদ্রাসা - মল্লিক সোবহান, লোহাগাড়া, চট্টগ্রাম।
+    </footer>
   </div>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -89,7 +361,7 @@
       measurementId: "G-LJYKMNDEWP"
     };
 
-    const backupData = [
+    const class8Data2026 = [
       { category: "১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", merit: "১ম", name: "সিরাজুম মনিরা", roll: "১", total: "৯৩৮", gpa: "৪.৮৩" },
       { category: "১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", merit: "২য়", name: "সোমাইয়া জাহান রিহাম", roll: "৮", total: "৮৮৬", gpa: "৪.৭৯" },
       { category: "১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", merit: "৩য়", name: "ছামিয়া জাহান রাওয়ান", roll: "৯", total: "৮৬০", gpa: "৪.৭৫" },
@@ -153,123 +425,98 @@
       { category: "৫. বিশেষ বিবেচনা", merit: "৬১তম", name: "জান্নাতুল মাওয়া", roll: "৭১", total: "৩০১", gpa: "F" }
     ];
 
-    let resultsData = [...backupData];
+    let liveClass8Data = [...class8Data2026];
 
     const bnToEnDigits = (str) => {
       const map = { "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4", "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9" };
       return String(str).replace(/[০-৯]/g, (d) => map[d]);
     };
 
-    const searchInput = document.getElementById("searchInput");
-    const categoryFilter = document.getElementById("categoryFilter");
-    const tablesContainer = document.getElementById("tablesContainer");
-    const rollResultCard = document.getElementById("rollResultCard");
-    const cardHeading = document.getElementById("cardHeading");
-    const cardDetails = document.getElementById("cardDetails");
-    const dbStatus = document.getElementById("dbStatus");
+    const yearSelect = document.getElementById("yearSelect");
+    const classSelect = document.getElementById("classSelect");
+    const rollInput = document.getElementById("rollInput");
+    const resultCard = document.getElementById("resultCard");
+    const errorBox = document.getElementById("errorBox");
 
-    function render() {
-      const queryEn = bnToEnDigits(searchInput.value.trim()).toLowerCase();
-      const selectedCat = categoryFilter.value;
+    function searchResult(e) {
+      e.preventDefault();
 
-      const exactRollStudent = queryEn
-        ? resultsData.find((s) => bnToEnDigits(s.roll) === queryEn)
-        : null;
+      const selectedYear = yearSelect.value;
+      const selectedYearText = yearSelect.options[yearSelect.selectedIndex].text;
+      const selectedClass = classSelect.value;
+      const selectedClassText = classSelect.options[classSelect.selectedIndex].text;
 
-      if (exactRollStudent) {
-        const isPass = exactRollStudent.gpa !== "F";
-        rollResultCard.className = `highlight-card show ${isPass ? "" : "fail-card"}`;
-        cardHeading.textContent = `${exactRollStudent.name} — ফলাফল (${isPass ? "উত্তীর্ণ" : exactRollStudent.category})`;
-        cardDetails.innerHTML = `
-          <div class="detail-item"><small>রোল নম্বর</small><strong>${exactRollStudent.roll}</strong></div>
-          <div class="detail-item"><small>অর্জিত ক্রম</small><strong>${exactRollStudent.merit}</strong></div>
-          <div class="detail-item"><small>মোট নম্বর (১০৫০)</small><strong>${exactRollStudent.total}</strong></div>
-          <div class="detail-item"><small>GPA</small><strong class="${isPass ? "gpa-pass" : "gpa-fail"}">${exactRollStudent.gpa}</strong></div>
-          <div class="detail-item"><small>তালিকা</small><strong>${exactRollStudent.category}</strong></div>
-        `;
-      } else {
-        rollResultCard.className = "highlight-card";
-      }
+      const rawRoll = rollInput.value.trim();
+      const cleanRoll = bnToEnDigits(rawRoll);
 
-      const filtered = resultsData.filter((item) => {
-        const matchesCat = selectedCat === "all" || item.category === selectedCat;
-        if (!matchesCat) return false;
-        if (!queryEn) return true;
-        return (
-          bnToEnDigits(item.roll).includes(queryEn) ||
-          item.name.toLowerCase().includes(queryEn) ||
-          bnToEnDigits(item.merit).toLowerCase().includes(queryEn)
-        );
-      });
+      resultCard.className = "result-card";
+      errorBox.className = "message-box";
 
-      if (filtered.length === 0) {
-        tablesContainer.innerHTML = `<div class="empty-msg">কোনো শিক্ষার্থীর তথ্য পাওয়া যায়নি।</div>`;
+      if (!cleanRoll) {
+        errorBox.textContent = "অনুগ্রহ করে আপনার রোল নম্বর লিখুন।";
+        errorBox.classList.add("show");
         return;
       }
 
-      const groups = {};
-      filtered.forEach((item) => {
-        if (!groups[item.category]) groups[item.category] = [];
-        groups[item.category].push(item);
-      });
-
-      let html = "";
-      for (const [cat, list] of Object.entries(groups)) {
-        const isMerit = cat.startsWith("১.");
-        html += `
-          <div class="section-card">
-            <div class="section-title ${isMerit ? "" : "danger"}">${cat} (${list.length} জন)</div>
-            <table>
-              <thead>
-                <tr><th>অর্জিত ক্রম</th><th>নাম</th><th>রোল</th><th>মোট (১০৫০)</th><th>GPA</th></tr>
-              </thead>
-              <tbody>
-                ${list.map((s) => `
-                  <tr>
-                    <td>${s.merit}</td>
-                    <td class="name-col">${s.name}</td>
-                    <td>${s.roll}</td>
-                    <td>${s.total}</td>
-                    <td class="${s.gpa === "F" ? "gpa-fail" : "gpa-pass"}">${s.gpa}</td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
-          </div>
-        `;
+      if (selectedYear !== "2026" || selectedClass !== "class8") {
+        errorBox.textContent = `${selectedYearText} সালের "${selectedClassText}"-এর ফলাফল এখনো প্রকাশিত হয়নি।`;
+        errorBox.classList.add("show");
+        return;
       }
-      tablesContainer.innerHTML = html;
+
+      const student = liveClass8Data.find((s) => bnToEnDigits(s.roll) === cleanRoll);
+
+      if (!student) {
+        errorBox.textContent = `দুঃখিত! ${selectedClassText} (${selectedYearText})-এ রোল নম্বর "${rawRoll}"-এর কোনো ফলাফল প্রকাশিত তালিকায় পাওয়া যায়নি।`;
+        errorBox.classList.add("show");
+        return;
+      }
+
+      const isPass = student.gpa !== "F";
+
+      document.getElementById("studentName").textContent = student.name;
+      document.getElementById("studentYear").textContent = selectedYearText;
+      document.getElementById("studentClass").textContent = selectedClassText;
+      document.getElementById("studentRoll").textContent = student.roll;
+      document.getElementById("studentMerit").textContent = student.merit;
+      document.getElementById("studentTotal").textContent = `${student.total} / ১০৫০`;
+
+      const gpaEl = document.getElementById("studentGpa");
+      gpaEl.textContent = student.gpa;
+      gpaEl.className = isPass ? "gpa-pass" : "gpa-fail";
+
+      document.getElementById("studentCategory").textContent = student.category;
+
+      const badge = document.getElementById("statusBadge");
+      if (isPass) {
+        badge.textContent = "সকল বিষয়ে উত্তীর্ণ";
+        badge.className = "status-badge badge-pass";
+        resultCard.className = "result-card show";
+      } else {
+        badge.textContent = student.category + " তালিকাভুক্ত";
+        badge.className = "status-badge badge-warn";
+        resultCard.className = "result-card show consideration";
+      }
     }
 
-    function resetFilters() {
-      searchInput.value = "";
-      categoryFilter.value = "all";
-      render();
+    function clearSearch() {
+      rollInput.value = "";
+      resultCard.className = "result-card";
+      errorBox.className = "message-box";
+      rollInput.focus();
     }
-
-    searchInput.addEventListener("input", render);
-    categoryFilter.addEventListener("change", render);
 
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
-
-    render();
-
     db.collection("results_class8")
       .orderBy("order", "asc")
       .get()
       .then((snapshot) => {
         if (!snapshot.empty) {
-          resultsData = snapshot.docs.map((doc) => doc.data());
-          dbStatus.textContent = "অনলাইন লাইভ ডেটাবেস (Firestore) যুক্ত আছে";
-          render();
-        } else {
-          dbStatus.textContent = "ব্যাকআপ তালিকা দেখানো হচ্ছে";
+          liveClass8Data = snapshot.docs.map((doc) => doc.data());
         }
       })
-      .catch(() => {
-        dbStatus.textContent = "অফলাইন/ব্যাকআপ তালিকা দেখানো হচ্ছে";
-      });
+      .catch(() => {});
   </script>
 </body>
 </html>
