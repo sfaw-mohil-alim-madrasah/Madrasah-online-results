@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>দাখিল ৮ম শ্রেণি ফলাফল | সূফী ফতেহ আলী ওয়াইসী মহিলা আলিম মাদ্রাসা</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --primary: #14532d; --danger: #dc2626; --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --text: #0f172a; --muted: #475569; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Noto Sans Bengali", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 16px; }
+    .container { max-width: 960px; margin: 0 auto; }
+    header { background: var(--card); border: 1px solid var(--border); border-top: 5px solid var(--primary); border-radius: 12px; padding: 20px; text-align: center; margin-bottom: 14px; }
+    header h1 { font-size: 1.45rem; margin-bottom: 4px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    header .exam-title { margin-top: 8px; font-weight: 700; color: var(--primary); }
+    .db-badge { display: inline-block; margin-top: 8px; font-size: 0.8rem; padding: 3px 10px; border-radius: 999px; background: #dcfce7; color: #166534; font-weight: 600; }
+    .controls { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .controls input, .controls select { font-family: inherit; font-size: 0.95rem; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; }
+    .controls input { flex: 1 1 240px; }
+    .controls select { flex: 1 1 200px; background: #fff; }
+    .btn { font-family: inherit; font-size: 0.92rem; font-weight: 600; padding: 10px 16px; border: none; border-radius: 8px; cursor: pointer; background: var(--primary); color: #fff; }
+    .btn.secondary { background: #334155; }
+    .highlight-card { display: none; background: var(--card); border: 2px solid var(--primary); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    .highlight-card.show { display: block; }
+    .highlight-card.fail-card { border-color: var(--danger); }
+    .highlight-card h3 { margin-bottom: 10px; color: var(--primary); }
+    .highlight-card.fail-card h3 { color: var(--danger); }
+    .card-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+    .detail-item { background: var(--bg); padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .detail-item small { display: block; color: var(--muted); font-size: 0.8rem; }
+    .section-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; overflow-x: auto; }
+    .section-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; color: var(--primary); }
+    .section-title.danger { color: var(--danger); }
+    table { width: 100%; border-collapse: collapse; min-width: 500px; }
+    th, td { border: 1px solid #e2e8f0; padding: 9px 10px; text-align: center; font-size: 0.93rem; }
+    th { background: #0f172a; color: #fff; }
+    td.name-col { text-align: left; font-weight: 600; }
+    tr:nth-child(even) { background: #f8fafc; }
+    .gpa-pass { color: #15803d; font-weight: 700; }
+    .gpa-fail { color: var(--danger); font-weight: 700; }
+    .empty-msg { text-align: center; padding: 28px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; color: var(--muted); }
+    @media print { .controls, .highlight-card, .db-badge { display: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>সূফী ফতেহ আলী ওয়াইসী মহিলা আলিম মাদ্রাসা</h1>
+      <p>মল্লিক সোবহান, লোহাগাড়া, চট্টগ্রাম।</p>
+      <div class="exam-title">দাখিল ৮ম শ্রেণি - চূড়ান্ত ফলাফল ও মেধাতালিকা | মোট নম্বর: ১০৫০</div>
+      <div id="dbStatus" class="db-badge">ডেটা লোড হচ্ছে...</div>
+    </header>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="রোল নম্বর (যেমন: ১ বা 1) অথবা নাম লিখে খুঁজুন..." autocomplete="off" />
+      <select id="categoryFilter">
+        <option value="all">সকল তালিকা (৬১ জন)</option>
+        <option value="১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)">১. মেধাতালিকা (১৯ জন)</option>
+        <option value="২. ১ম বিবেচনা">২. ১ম বিবেচনা (১০ জন)</option>
+        <option value="৩. ২য় বিবেচনা">৩. ২য় বিবেচনা (১৫ জন)</option>
+        <option value="৪. ৩য় বিবেচনা">৪. ৩য় বিবেচনা (৫ জন)</option>
+        <option value="৫. বিশেষ বিবেচনা">৫. বিশেষ বিবেচনা (১২ জন)</option>
+      </select>
+      <button class="btn secondary" onclick="resetFilters()">রিসেট</button>
+      <button class="btn" onclick="window.print()">প্রিন্ট</button>
+    </div>
+
+    <div id="rollResultCard" class="highlight-card">
+      <h3 id="cardHeading"></h3>
+      <div class="card-details" id="cardDetails"></div>
+    </div>
+
+    <div id="tablesContainer"></div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCzDDADAf_Q-J99xGTgaYCwe6YCT3HVVTM",
+      authDomain: "results-2026-b32f1.firebaseapp.com",
+      projectId: "results-2026-b32f1",
+      storageBucket: "results-2026-b32f1.firebasestorage.app",
+      messagingSenderId: "378243168224",
+      appId: "1:378243168224:web:fd91b0faa222358d6ddd85",
+      measurementId: "G-LJYKMNDEWP"
+    };
+
+    const backupData = [
+      { category: "১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", merit: "১ম", name: "সিরাজুম মনিরা", roll: "১", total: "৯৩৮", gpa: "৪.৮৩" },
+      { category: "১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", merit: "২য়", name: "সোমাইয়া জাহান রিহাম", roll: "৮", total: "৮৮৬", gpa: "৪.৭৯" },
+      { category: "১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", merit: "৩য়", name: "ছামিয়া জাহান রাওয়ান", roll: "৯", total: "৮৬০", gpa: "৪.৭৫" },
+      { category: "১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", merit: "৪র্থ", name: "মাহফুজা নাহিন হেবা", roll: "৫", total: "৮৭৬", gpa: "৪.৬৩" },
+      { category: "১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", merit: "৫ম", name: "ফারিয়া ফাইরুজ", roll: "২", total: "৮৭২", gpa: "৪.৫৮" },
+      { category: "১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", merit: "৬ষ্ঠ", name: "ওয়ারদাতুল জান্নাত জিকা", roll: "৭", total: "৮৬৪", gpa: "৪.৫৮" },
+      { category: "১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", merit: "৭ম", name: "সাইমা সোলতানা", roll: "৩", total: "৮০১", gpa: "৪.২৯" },
+      { category: "১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", merit: "৮ম", name: "জান্নাতুল ফেরদৌস", roll: "১০", total: "৭৬৫", gpa: "৪.০৮" },
+      { category: "১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", merit: "৯ম", name: "জাফরিন বেগম", roll: "৪", total: "৭৪৫", gpa: "৪.০০" },
+      { category: "১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", merit: "১০ম", name: "তাসফিয়া জান্নাত হামিম", roll: "১১", total: "৬৬৮", gpa: "৩.৪৬" },
+      { category: "১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", merit: "১১তম", name: "আজরিন", roll: "১৩", total: "৬১৭", gpa: "৩.০০" },
+      { category: "১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", merit: "১২তম", name: "সুরাইয়া জান্নাত সামি", roll: "১৪", total: "৫৮০", gpa: "২.৯৬" },
+      { category: "১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", merit: "১৩তম", name: "ইসফা আক্তার", roll: "২৬", total: "৫৭১", gpa: "২.৯২" },
+      { category: "১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", merit: "১৪তম", name: "ইসফা আক্তার", roll: "২২", total: "৫৯৫", gpa: "২.৭৯" },
+      { category: "১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", merit: "১৫তম", name: "আফরিন সোলতানা", roll: "৩২", total: "৫৭২", gpa: "২.৭৯" },
+      { category: "১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", merit: "১৬তম", name: "ফাতেমা জান্নাত তারিন", roll: "১৮", total: "৫২২", gpa: "২.৪২" },
+      { category: "১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", merit: "১৭তম", name: "মুশফিকা নুর নাবা", roll: "২১", total: "৫১৫", gpa: "২.৩৮" },
+      { category: "১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", merit: "১৮তম", name: "জান্নাতুল মাওয়া", roll: "২৪", total: "৪৯৮", gpa: "২.৩৮" },
+      { category: "১. মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", merit: "১৯তম", name: "জিনিয়া মাহবুবা", roll: "২৯", total: "৫১০", gpa: "২.২৫" },
+      { category: "২. ১ম বিবেচনা", merit: "২০তম", name: "মোছাম্মদ মরজান", roll: "২০", total: "৬৪০", gpa: "F" },
+      { category: "২. ১ম বিবেচনা", merit: "২১তম", name: "তাহছিনা আক্তার", roll: "৩১", total: "৫৯৫", gpa: "F" },
+      { category: "২. ১ম বিবেচনা", merit: "২২তম", name: "আনিকা আক্তার", roll: "২৫", total: "৫৬৯", gpa: "F" },
+      { category: "২. ১ম বিবেচনা", merit: "২৩তম", name: "মোছাম্মদ উনাইসা", roll: "২৩", total: "৫৫৭", gpa: "F" },
+      { category: "২. ১ম বিবেচনা", merit: "২৪তম", name: "রামিচা আনজু মাইসা", roll: "১৫", total: "৫৩৮", gpa: "F" },
+      { category: "২. ১ম বিবেচনা", merit: "২৫তম", name: "নাজিফা খানম", roll: "৩৪", total: "৫৩১", gpa: "F" },
+      { category: "২. ১ম বিবেচনা", merit: "২৬তম", name: "নওরিন জান্নাত", roll: "৩৩", total: "৫১৬", gpa: "F" },
+      { category: "২. ১ম বিবেচনা", merit: "২৭তম", name: "মোমতাহিনা ছিদ্দিকা নুস্পা", roll: "১৯", total: "৪৭৪", gpa: "F" },
+      { category: "২. ১ম বিবেচনা", merit: "২৮তম", name: "নুসরাত জাহান", roll: "৩০", total: "৪৩৩", gpa: "F" },
+      { category: "২. ১ম বিবেচনা", merit: "২৯তম", name: "তাসফিয়া সুলতানা", roll: "৪০", total: "৪১৪", gpa: "F" },
+      { category: "৩. ২য় বিবেচনা", merit: "৩০তম", name: "ফারিয়া তারান্নুম ইসমা", roll: "১২", total: "৫৬১", gpa: "F" },
+      { category: "৩. ২য় বিবেচনা", merit: "৩১তম", name: "নুরবী বিনতে নুরন্নবী", roll: "২৮", total: "৫৫০", gpa: "F" },
+      { category: "৩. ২য় বিবেচনা", merit: "৩২তম", name: "তাসনিম নাওয়ার নওশিন", roll: "১৭", total: "৪৬৯", gpa: "F" },
+      { category: "৩. ২য় বিবেচনা", merit: "৩৩তম", name: "রেশমিন মুনতাহা", roll: "৩৫", total: "৪৬৯", gpa: "F" },
+      { category: "৩. ২য় বিবেচনা", merit: "৩৪তম", name: "তাহিয়া আলম", roll: "৩৭", total: "৪৬১", gpa: "F" },
+      { category: "৩. ২য় বিবেচনা", merit: "৩৫তম", name: "জান্নাতুল নাঈম সোহা", roll: "৮৭", total: "৪৫৭", gpa: "F" },
+      { category: "৩. ২য় বিবেচনা", merit: "৩৬তম", name: "আয়শা ছিদ্দকা জেনি", roll: "৪১", total: "৪৩৮", gpa: "F" },
+      { category: "৩. ২য় বিবেচনা", merit: "৩৭তম", name: "আমরিন বিনতে কামাল", roll: "২৭", total: "৪১৬", gpa: "F" },
+      { category: "৩. ২য় বিবেচনা", merit: "৩৮তম", name: "নাজিফা সুলতানা", roll: "৩৯", total: "৪১৫", gpa: "F" },
+      { category: "৩. ২য় বিবেচনা", merit: "৩৯তম", name: "সাহাফিয়া আফরিন", roll: "৪৯", total: "৪১৫", gpa: "F" },
+      { category: "৩. ২য় বিবেচনা", merit: "৪০তম", name: "হুরে জান্নাত তাবাচ্ছুম", roll: "৪৬", total: "৪১৪", gpa: "F" },
+      { category: "৩. ২য় বিবেচনা", merit: "৪১তম", name: "মিফতাহুল জান্নাত", roll: "৪৩", total: "৪০৯", gpa: "F" },
+      { category: "৩. ২য় বিবেচনা", merit: "৪২তম", name: "নাওশিন ফারহানা", roll: "৪৮", total: "৪০৪", gpa: "F" },
+      { category: "৩. ২য় বিবেচনা", merit: "৪৩তম", name: "তাহরিমা আফরিন", roll: "৬৪", total: "৩৮৮", gpa: "F" },
+      { category: "৩. ২য় বিবেচনা", merit: "৪৪তম", name: "মিফতাহুল জান্নাত", roll: "৪৪", total: "৩৬৬", gpa: "F" },
+      { category: "৪. ৩য় বিবেচনা", merit: "৪৫তম", name: "ফারিয়া আলম", roll: "৩৮", total: "৪৫৪", gpa: "F" },
+      { category: "৪. ৩য় বিবেচনা", merit: "৪৬তম", name: "মিফতাহুল জান্নাত তোফা", roll: "৪৫", total: "৪৩১", gpa: "F" },
+      { category: "৪. ৩য় বিবেচনা", merit: "৪৭তম", name: "হুমাইরা জান্নাত", roll: "৭২", total: "৩৮৫", gpa: "F" },
+      { category: "৪. ৩য় বিবেচনা", merit: "৪৮তম", name: "আরিফা জান্নাত সোহা", roll: "১৬", total: "৩৭১", gpa: "F" },
+      { category: "৪. ৩য় বিবেচনা", merit: "৪৯তম", name: "নুসরাত লামিয়া", roll: "৫৫", total: "৩৭০", gpa: "F" },
+      { category: "৫. বিশেষ বিবেচনা", merit: "৫০তম", name: "জান্নাতুল মাওয়া", roll: "৫৮", total: "৩৭৭", gpa: "F" },
+      { category: "৫. বিশেষ বিবেচনা", merit: "৫১তম", name: "ফারিয়া জান্নাত", roll: "৪৭", total: "৩৫৪", gpa: "F" },
+      { category: "৫. বিশেষ বিবেচনা", merit: "৫২তম", name: "তাকিয়া সোলতানা", roll: "৫৯", total: "৩৫৩", gpa: "F" },
+      { category: "৫. বিশেষ বিবেচনা", merit: "৫৩তম", name: "উম্মে সালমা", roll: "৫৭", total: "৩৪৪", gpa: "F" },
+      { category: "৫. বিশেষ বিবেচনা", merit: "৫৪তম", name: "জান্নাতুল ফাতেমা", roll: "৬১", total: "৩৩১", gpa: "F" },
+      { category: "৫. বিশেষ বিবেচনা", merit: "৫৫তম", name: "মোছাম্মদ মুজদালিফা", roll: "৩৬", total: "৩২১", gpa: "F" },
+      { category: "৫. বিশেষ বিবেচনা", merit: "৫৬তম", name: "আতকিয়া মুকাররমা রাইফা", roll: "৪২", total: "৩৭০", gpa: "F" },
+      { category: "৫. বিশেষ বিবেচনা", merit: "৫৭তম", name: "আদিবা আহমদ", roll: "৫২", total: "৩৫০", gpa: "F" },
+      { category: "৫. বিশেষ বিবেচনা", merit: "৫৮তম", name: "জান্নাতুল মাওয়া", roll: "৫৩", total: "৩৩৭", gpa: "F" },
+      { category: "৫. বিশেষ বিবেচনা", merit: "৫৯তম", name: "রাইসা বিনতে শাহনেয়াজ", roll: "৫৪", total: "৩২৮", gpa: "F" },
+      { category: "৫. বিশেষ বিবেচনা", merit: "৬০তম", name: "নাজিহা সোলতানা", roll: "৫৬", total: "৩১৯", gpa: "F" },
+      { category: "৫. বিশেষ বিবেচনা", merit: "৬১তম", name: "জান্নাতুল মাওয়া", roll: "৭১", total: "৩০১", gpa: "F" }
+    ];
+
+    let resultsData = [...backupData];
+
+    const bnToEnDigits = (str) => {
+      const map = { "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4", "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9" };
+      return String(str).replace(/[০-৯]/g, (d) => map[d]);
+    };
+
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const tablesContainer = document.getElementById("tablesContainer");
+    const rollResultCard = document.getElementById("rollResultCard");
+    const cardHeading = document.getElementById("cardHeading");
+    const cardDetails = document.getElementById("cardDetails");
+    const dbStatus = document.getElementById("dbStatus");
+
+    function render() {
+      const queryEn = bnToEnDigits(searchInput.value.trim()).toLowerCase();
+      const selectedCat = categoryFilter.value;
+
+      const exactRollStudent = queryEn
+        ? resultsData.find((s) => bnToEnDigits(s.roll) === queryEn)
+        : null;
+
+      if (exactRollStudent) {
+        const isPass = exactRollStudent.gpa !== "F";
+        rollResultCard.className = `highlight-card show ${isPass ? "" : "fail-card"}`;
+        cardHeading.textContent = `${exactRollStudent.name} — ফলাফল (${isPass ? "উত্তীর্ণ" : exactRollStudent.category})`;
+        cardDetails.innerHTML = `
+          <div class="detail-item"><small>রোল নম্বর</small><strong>${exactRollStudent.roll}</strong></div>
+          <div class="detail-item"><small>অর্জিত ক্রম</small><strong>${exactRollStudent.merit}</strong></div>
+          <div class="detail-item"><small>মোট নম্বর (১০৫০)</small><strong>${exactRollStudent.total}</strong></div>
+          <div class="detail-item"><small>GPA</small><strong class="${isPass ? "gpa-pass" : "gpa-fail"}">${exactRollStudent.gpa}</strong></div>
+          <div class="detail-item"><small>তালিকা</small><strong>${exactRollStudent.category}</strong></div>
+        `;
+      } else {
+        rollResultCard.className = "highlight-card";
+      }
+
+      const filtered = resultsData.filter((item) => {
+        const matchesCat = selectedCat === "all" || item.category === selectedCat;
+        if (!matchesCat) return false;
+        if (!queryEn) return true;
+        return (
+          bnToEnDigits(item.roll).includes(queryEn) ||
+          item.name.toLowerCase().includes(queryEn) ||
+          bnToEnDigits(item.merit).toLowerCase().includes(queryEn)
+        );
+      });
+
+      if (filtered.length === 0) {
+        tablesContainer.innerHTML = `<div class="empty-msg">কোনো শিক্ষার্থীর তথ্য পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      const groups = {};
+      filtered.forEach((item) => {
+        if (!groups[item.category]) groups[item.category] = [];
+        groups[item.category].push(item);
+      });
+
+      let html = "";
+      for (const [cat, list] of Object.entries(groups)) {
+        const isMerit = cat.startsWith("১.");
+        html += `
+          <div class="section-card">
+            <div class="section-title ${isMerit ? "" : "danger"}">${cat} (${list.length} জন)</div>
+            <table>
+              <thead>
+                <tr><th>অর্জিত ক্রম</th><th>নাম</th><th>রোল</th><th>মোট (১০৫০)</th><th>GPA</th></tr>
+              </thead>
+              <tbody>
+                ${list.map((s) => `
+                  <tr>
+                    <td>${s.merit}</td>
+                    <td class="name-col">${s.name}</td>
+                    <td>${s.roll}</td>
+                    <td>${s.total}</td>
+                    <td class="${s.gpa === "F" ? "gpa-fail" : "gpa-pass"}">${s.gpa}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+      tablesContainer.innerHTML = html;
+    }
+
+    function resetFilters() {
+      searchInput.value = "";
+      categoryFilter.value = "all";
+      render();
+    }
+
+    searchInput.addEventListener("input", render);
+    categoryFilter.addEventListener("change", render);
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    render();
+
+    db.collection("results_class8")
+      .orderBy("order", "asc")
+      .get()
+      .then((snapshot) => {
+        if (!snapshot.empty) {
+          resultsData = snapshot.docs.map((doc) => doc.data());
+          dbStatus.textContent = "অনলাইন লাইভ ডেটাবেস (Firestore) যুক্ত আছে";
+          render();
+        } else {
+          dbStatus.textContent = "ব্যাকআপ তালিকা দেখানো হচ্ছে";
+        }
+      })
+      .catch(() => {
+        dbStatus.textContent = "অফলাইন/ব্যাকআপ তালিকা দেখানো হচ্ছে";
+      });
+  </script>
+</body>
+</html>
