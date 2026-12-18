@@ -1,548 +1,147 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>অনলাইন মার্কশিট | সূফী ফতেহ আলী ওয়াইসী মহিলা আলিম মাদ্রাসা</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --primary: #14532d;
-      --primary-hover: #166534;
-      --danger: #dc2626;
-      --warn: #b45309;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --muted: #475569;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: "Noto Sans Bengali", "SolaimanLipi", "Kalpurush", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      padding: 16px;
-      min-height: 100vh;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    .top-banner {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-top: 6px solid var(--primary);
-      border-radius: 14px;
-      padding: 20px 18px;
-      text-align: center;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-    }
-
-    .top-banner h1 { font-size: 1.38rem; margin-bottom: 4px; }
-    .top-banner p { color: var(--muted); font-size: 0.92rem; }
-    .top-banner .portal-title {
-      margin-top: 8px;
-      font-weight: 700;
-      color: var(--primary);
-      font-size: 1.04rem;
-    }
-
-    .search-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .form-group { display: flex; flex-direction: column; }
-    .form-group label { font-weight: 700; margin-bottom: 5px; font-size: 0.9rem; }
-    .form-group input, .form-group select {
-      font-family: inherit;
-      font-size: 0.96rem;
-      padding: 10px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      background: #fff;
-      outline: none;
-      width: 100%;
-    }
-
-    .form-group input:focus, .form-group select:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.14);
-    }
-
-    .btn {
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 700;
-      padding: 11px 20px;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      background: var(--primary);
-      color: #fff;
-      width: 100%;
-    }
-
-    .btn:hover { background: var(--primary-hover); }
-    .btn.secondary { background: #475569; width: auto; font-size: 0.92rem; padding: 10px 16px; }
-    .btn.print-btn { background: #0f172a; width: auto; font-size: 0.92rem; padding: 10px 18px; }
-
-    .message-box {
-      display: none;
-      background: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-    .message-box.show { display: block; }
-
-    .marksheet-wrapper {
-      display: none;
-      background: #fff;
-      border: 2px solid #0f172a;
-      border-radius: 10px;
-      padding: 8px;
-      margin-bottom: 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-    }
-    .marksheet-wrapper.show { display: block; }
-
-    .marksheet-inner {
-      border: 1px solid #475569;
-      padding: 24px 22px;
-      border-radius: 4px;
-    }
-
-    .ms-header {
-      text-align: center;
-      border-bottom: 2px solid #0f172a;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-
-    .ms-header h2 { font-size: 1.4rem; color: #0f172a; margin-bottom: 2px; }
-    .ms-header .sub { font-size: 0.95rem; font-weight: 600; color: #1e293b; }
-    .ms-header .exam { font-size: 0.92rem; color: var(--muted); margin-top: 2px; }
-
-    .student-meta {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px 20px;
-      margin-bottom: 16px;
-      font-size: 0.98rem;
-    }
-
-    .meta-item strong { color: #0f172a; }
-
-    .marks-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 14px;
-    }
-
-    .marks-table th, .marks-table td {
-      border: 1px solid #0f172a;
-      padding: 7px 10px;
-      font-size: 0.93rem;
-      text-align: center;
-    }
-
-    .marks-table th {
-      background: #f1f5f9;
-      color: #0f172a;
-      font-weight: 700;
-    }
-
-    .marks-table td.sub-name {
-      text-align: left;
-      font-weight: 600;
-    }
-
-    .marks-table tr.total-row td {
-      font-weight: 700;
-      background: #f8fafc;
-      font-size: 0.98rem;
-    }
-
-    .grade-aplus { color: #15803d; font-weight: 700; }
-    .grade-f { color: #dc2626; font-weight: 700; }
-
-    .gpa-summary {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 36px;
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    .status-pill {
-      display: inline-block;
-      padding: 3px 12px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
-    }
-    .pill-pass { background: #dcfce7; color: #166534; }
-    .pill-warn { background: #fef3c7; color: #92400e; }
-
-    .signatures {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      margin-top: 28px;
-    }
-
-    .sig-box {
-      width: 40%;
-      text-align: center;
-      font-size: 0.9rem;
-    }
-
-    .sig-line {
-      border-top: 1.5px solid #0f172a;
-      padding-top: 5px;
-      font-weight: 700;
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 16px;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.82rem;
-      margin-top: 12px;
-    }
-
-    @media (max-width: 600px) {
-      .form-grid { grid-template-columns: 1fr; }
-      .student-meta { grid-template-columns: 1fr; gap: 4px; }
-      .marksheet-inner { padding: 14px 10px; }
-      .marks-table th, .marks-table td { padding: 6px 5px; font-size: 0.84rem; }
-      .sig-box { width: 46%; font-size: 0.82rem; }
-    }
-
-    @media print {
-      body { background: #fff; padding: 0; }
-      .top-banner, .search-box, .message-box, .card-actions, footer { display: none !important; }
-      .container { max-width: 100%; }
-      .marksheet-wrapper { box-shadow: none; margin: 0; border-width: 1.5px; }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>অনলাইন মার্কশিট | সূফী ফতেহ আলী ওয়াইসী মহিলা আলিম মাদ্রাসা</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans Bengali",sans-serif;background:#f1f5f9;color:#0f172a;line-height:1.55;padding:16px;min-height:100vh}
+.container{width:100%;max-width:760px;margin:0 auto}
+.top-banner{background:#fff;border:1px solid #cbd5e1;border-top:6px solid #14532d;border-radius:14px;padding:20px 18px;text-align:center;margin-bottom:16px}
+.top-banner h1{font-size:1.38rem}.top-banner p{color:#475569;font-size:.92rem}
+.portal-title{margin-top:8px;font-weight:700;color:#14532d;font-size:1.04rem}
+.search-box{background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:18px;margin-bottom:16px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.form-group{display:flex;flex-direction:column}.form-group label{font-weight:700;margin-bottom:5px;font-size:.9rem}
+.form-group input,.form-group select{font-family:inherit;font-size:.96rem;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;width:100%}
+.btn{font-family:inherit;font-size:1rem;font-weight:700;padding:11px 20px;border:none;border-radius:10px;cursor:pointer;background:#14532d;color:#fff;width:100%}
+.btn.secondary{background:#475569;width:auto;font-size:.92rem;padding:10px 16px}
+.btn.print-btn{background:#0f172a;width:auto;font-size:.92rem;padding:10px 18px}
+.message-box{display:none;background:#fee2e2;color:#991b1b;border:1px solid #fecaca;border-radius:12px;padding:14px;text-align:center;font-weight:600;margin-bottom:16px}
+.message-box.show{display:block}
+.marksheet-wrapper{display:none;background:#fff;border:2px solid #0f172a;border-radius:10px;padding:8px;margin-bottom:16px}
+.marksheet-wrapper.show{display:block}
+.marksheet-inner{border:1px solid #475569;padding:24px 22px;border-radius:4px}
+.ms-header{text-align:center;border-bottom:2px solid #0f172a;padding-bottom:12px;margin-bottom:16px}
+.ms-header h2{font-size:1.4rem}.ms-header .sub{font-size:.95rem;font-weight:600}
+.ms-header .exam{font-size:.92rem;color:#475569;margin-top:2px}
+.student-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin-bottom:16px;font-size:.98rem}
+.marks-table{width:100%;border-collapse:collapse;margin-bottom:14px}
+.marks-table th,.marks-table td{border:1px solid #0f172a;padding:7px 10px;font-size:.93rem;text-align:center}
+.marks-table th{background:#f1f5f9}.marks-table td.sub-name{text-align:left;font-weight:600}
+.marks-table tr.total-row td{font-weight:700;background:#f8fafc}
+.grade-aplus{color:#15803d;font-weight:700}.grade-f{color:#dc2626;font-weight:700}
+.gpa-summary{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px;font-size:1.05rem;font-weight:700}
+.status-pill{display:inline-block;padding:3px 12px;border-radius:999px;font-size:.86rem;font-weight:700}
+.pill-pass{background:#dcfce7;color:#166534}.pill-warn{background:#fef3c7;color:#92400e}
+.signatures{display:flex;justify-content:space-between;gap:20px;margin-top:28px;align-items:flex-start}
+.sig-box{width:40%;text-align:center;font-size:.9rem}
+.sig-line{border-top:1.5px solid #0f172a;padding-top:5px;font-weight:700}
+.sig-img{height:58px;max-width:100%;object-fit:contain;display:block;margin:0 auto 2px auto}
+.sig-img-principal{height:58px;max-width:100%;object-fit:contain;display:block;margin:0 auto 2px auto}
+.sig-date{font-size:.82rem;font-weight:600;margin-top:2px}
+.seal-text{font-size:.68rem;line-height:1.35;color:#1d4ed8;font-weight:700;margin-top:4px}
+.card-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+footer{text-align:center;color:#475569;font-size:.82rem;margin-top:12px}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}.student-meta{grid-template-columns:1fr}.marksheet-inner{padding:14px 10px}.marks-table th,.marks-table td{padding:6px 5px;font-size:.84rem}.sig-box{width:46%}}
+@media print{body{background:#fff;padding:0}.top-banner,.search-box,.message-box,.card-actions,footer{display:none!important}.container{max-width:100%}.marksheet-wrapper{box-shadow:none;margin:0}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="top-banner">
-      <h1>সূফী ফতেহ আলী ওয়াইসী মহিলা আলিম মাদ্রাসা</h1>
-      <p>মল্লিক সোবহান, লোহাগাড়া, চট্টগ্রাম।</p>
-      <div class="portal-title">অনলাইন ফলাফল ও বিষয়ভিত্তিক মার্কশিট পোর্টাল</div>
-    </div>
-
-    <form class="search-box" onsubmit="searchResult(event)">
-      <div class="form-grid">
-        <div class="form-group">
-          <label for="yearSelect">পরীক্ষার সাল</label>
-          <select id="yearSelect">
-            <option value="2026" selected>২০২৬</option>
-            <option value="2025">২০২৫</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="classSelect">শ্রেণি</label>
-          <select id="classSelect">
-            <option value="class6">দাখিল ৬ষ্ঠ</option>
-            <option value="class7">দাখিল ৭ম</option>
-            <option value="class8" selected>দাখিল ৮ম</option>
-            <option value="class9">দাখিল ৯ম</option>
-            <option value="class10">দাখিল ১০ম</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="rollInput">রোল নম্বর</label>
-          <input
-            type="text"
-            id="rollInput"
-            placeholder="যেমন: ০১ বা 1"
-            inputmode="numeric"
-            autocomplete="off"
-          />
-        </div>
-      </div>
-
-      <button type="submit" class="btn">মার্কশিট দেখুন</button>
-    </form>
-
-    <div id="errorBox" class="message-box"></div>
-
-    <div id="marksheetWrapper" class="marksheet-wrapper">
-      <div class="marksheet-inner">
-        <div class="ms-header">
-          <h2>সূফী ফতেহ আলী ওয়াইসী মহিলা আলিম মাদ্রাসা</h2>
-          <div class="sub">পরীক্ষার নম্বরপত্র / মার্কশিট</div>
-          <div class="exam" id="msExamTitle">বার্ষিক পরীক্ষা — শিক্ষাবর্ষ ২০২৬</div>
-        </div>
-
-        <div class="student-meta">
-          <div class="meta-item"><strong>শিক্ষার্থীর নাম:</strong> <span id="msName"></span></div>
-          <div class="meta-item"><strong>শ্রেণি:</strong> <span id="msClass"></span></div>
-          <div class="meta-item"><strong>রোল:</strong> <span id="msRoll"></span></div>
-          <div class="meta-item"><strong>মেধাক্রম:</strong> <span id="msMerit"></span></div>
-        </div>
-
-        <table class="marks-table">
-          <thead>
-            <tr>
-              <th>বিষয়</th>
-              <th>পূর্ণমান</th>
-              <th>প্রাপ্ত নম্বর</th>
-              <th>গ্রেড</th>
-            </tr>
-          </thead>
-          <tbody id="msSubjectsBody"></tbody>
-          <tfoot>
-            <tr class="total-row">
-              <td class="sub-name">মোট</td>
-              <td>১০৫০</td>
-              <td id="msTotal"></td>
-              <td></td>
-            </tr>
-          </tfoot>
-        </table>
-
-        <div class="gpa-summary">
-          <div>GPA: <span id="msGpa"></span></div>
-          <span id="msStatus" class="status-pill"></span>
-        </div>
-
-        <div class="signatures">
-          <div class="sig-box">
-            <div class="sig-line">শ্রেণি শিক্ষকের স্বাক্ষর</div>
-          </div>
-          <div class="sig-box">
-            <div class="sig-line">অধ্যক্ষের স্বাক্ষর</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card-actions">
-        <button type="button" class="btn print-btn" onclick="window.print()">মার্কশিট প্রিন্ট / PDF</button>
-        <button type="button" class="btn secondary" onclick="clearSearch()">অন্য রোল খুঁজুন</button>
-      </div>
-    </div>
-
-    <footer>
-      সূফী ফতেহ আলী ওয়াইসী মহিলা আলিম মাদ্রাসা - মল্লিক সোবহান, লোহাগাড়া, চট্টগ্রাম।
-    </footer>
-  </div>
-
-  <script>
-    const subjectsMeta = [
-      ["কুরআন মাজিদ ও তাজভিদ", "১০০"],
-      ["আকাইদ ও ফিকহ", "১০০"],
-      ["আরবি ১ম পত্র", "১০০"],
-      ["আরবি ২য় পত্র", "১০০"],
-      ["বাংলা ১ম পত্র", "১০০"],
-      ["বাংলা ২য় পত্র", "৫০"],
-      ["ইংরেজি ১ম পত্র", "১০০"],
-      ["ইংরেজি ২য় পত্র", "৫০"],
-      ["গণিত", "১০০"],
-      ["বিজ্ঞান", "১০০"],
-      ["আইসিটি", "৫০"],
-      ["বাংলাদেশ ও বিশ্ব পরিচয়", "১০০"]
-    ];
-
-    const class8Data2026 = [
-      { merit: "১ম", name: "সিরাজুম মনিরা", roll: "০১", total: "৯৩৮", gpa: "৪.৮৩", cat: "মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", m: ["৯৪|A+","৯৮|A+","৯৩|A+","৯৭|A+","৯৩|A+","৪৭|A+","৮০|A+","৩৯|A","৮৪|A+","৯৬|A+","৪৭|A+","৭০|A"] },
-      { merit: "২য়", name: "সোমাইয়া জাহান রিহাম", roll: "০৮", total: "৮৮৬", gpa: "৪.৭৯", cat: "মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", m: ["৮৬|A+","৮৫|A+","৮৩|A+","৭৮|A","৯৩|A+","৪২|A+","৮৬|A+","৪২|A+","৯১|A+","৮৮|A+","৪৫|A+","৬৭|A-"] },
-      { merit: "৩য়", name: "ছামিয়া জাহান রাওয়ান", roll: "০৯", total: "৮৬০", gpa: "৪.৭৫", cat: "মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", m: ["৮১|A+","৮৭|A+","৮২|A+","৮৩|A+","৮৫|A+","৪৫|A+","৭৫|A","৪৫|A+","৯৪|A+","৮৭|A+","৪৪|A+","৫২|B"] },
-      { merit: "৪র্থ", name: "মাহফুজা নাহিন হেবা", roll: "০৫", total: "৮৭৬", gpa: "৪.৬৩", cat: "মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", m: ["৮৮|A+","৯৬|A+","৮৬|A+","৮৫|A+","৯২|A+","৪২|A+","৭৬|A","৩৯|A","৭০|A","৮৯|A+","৪৭|A+","৬৬|A-"] },
-      { merit: "৫ম", name: "ফারিয়া ফাইরুজ", roll: "০২", total: "৮৭২", gpa: "৪.৫৮", cat: "মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", m: ["৭৮|A","৯৮|A+","৮৮|A+","৯২|A+","৮৪|A+","৪৪|A+","৭৭|A","৩৮|A","৭১|A","৮২|A+","৪৮|A+","৭২|A"] },
-      { merit: "৬ষ্ঠ", name: "ওয়ারদাতুল জান্নাত জিকা", roll: "০৭", total: "৮৬৪", gpa: "৪.৫৮", cat: "মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", m: ["৯০|A+","৯৬|A+","৮৫|A+","৯০|A+","৯২|A+","৪২|A+","৭২|A","৩১|A-","৬২|A-","৯০|A+","৪৪|A+","৭০|A"] },
-      { merit: "৭ম", name: "সাইমা সোলতানা", roll: "০৩", total: "৮০১", gpa: "৪.২৯", cat: "মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", m: ["৭৭|A","৯৬|A+","৮৬|A+","৮২|A+","৮৩|A+","৪৬|A+","৬৭|A-","৩৭|A","৬৫|A-","৬৫|A-","৪৭|A+","৫০|B"] },
-      { merit: "৮ম", name: "জান্নাতুল ফেরদৌস", roll: "১০", total: "৭৬৫", gpa: "৪.০৮", cat: "মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", m: ["৬৫|A-","৯৪|A+","৬০|A-","৭৭|A","৯২|A+","৪০|A+","৬৪|A-","৩১|A-","৪৯|C","৮০|A+","৪৩|A+","৭০|A"] },
-      { merit: "৯ম", name: "জাফরিন বেগম", roll: "০৪", total: "৭৪৫", gpa: "৪.০০", cat: "মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", m: ["৭২|A","৯৬|A+","৬২|A-","৭০|A","৬৭|A-","৪৪|A+","৭৭|A","৩৮|A","৫২|B","৭৪|A","৪৩|A+","৫০|B"] },
-      { merit: "১০ম", name: "তাসফিয়া জান্নাত হামিম", roll: "১১", total: "৬৬৮", gpa: "৩.৪৬", cat: "মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", m: ["৫৬|B","৮০|A+","৫৫|B","৭০|A","৭৭|A","৩৭|A","৪২|C","১৮|D","৬২|A-","৬৬|A-","৪৩|A+","৬২|A-"] },
-      { merit: "১১তম", name: "আজরিন", roll: "১৩", total: "৬১৭", gpa: "৩.০০", cat: "মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", m: ["৬৮|A-","৬৬|A-","৪০|C","৩৮|D","৬৯|A-","৩৩|A-","৩৫|D","১৭|D","৭০|A","৭০|A","৪০|A+","৭১|A"] },
-      { merit: "১২তম", name: "সুরাইয়া জান্নাত সামি", roll: "১৪", total: "৫৮০", gpa: "২.৯৬", cat: "মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", m: ["৫৮|B","৭২|A","৩৫|D","৩৩|D","৮১|A+","৪০|A+","৪৮|C","২২|C","৩৩|D","৫৬|B","৪০|A+","৬২|A-"] },
-      { merit: "১৩তম", name: "ইসফা আক্তার", roll: "২৬", total: "৫৭১", gpa: "২.৯২", cat: "মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", m: ["৩৭|D","৬২|A-","৩৩|D","৫৬|B","৬৩|A-","৪১|A+","৭৩|A","৩৯|A","৩৩|D","৪৬|C","৪১|A+","৪৭|C"] },
-      { merit: "১৪তম", name: "ইসফা আক্তার", roll: "২২", total: "৫৯৫", gpa: "২.৭৯", cat: "মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", m: ["৫১|B","৮৫|A+","৩৭|D","৭৮|A","৭৮|A","৩৪|A-","৩৪|D","১৯|D","৩৫|D","৫৫|B","৩৫|A","৫৪|B"] },
-      { merit: "১৫তম", name: "আফরিন সোলতানা", roll: "৩২", total: "৫৭২", gpa: "২.৭৯", cat: "মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", m: ["৫২|B","৬৭|A-","৪৫|C","৮০|A+","৬৪|A-","৩৫|A","৩৮|D","২১|C","৪৩|C","৪৭|C","৩৪|A-","৪৬|C"] },
-      { merit: "১৬তম", name: "ফাতেমা জান্নাত তারিন", roll: "১৮", total: "৫২২", gpa: "২.৪২", cat: "মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", m: ["৪২|C","৬৩|A-","৩৫|D","৩৫|D","৭৬|A","৩৬|A","৩৭|D","২৪|C","৩৪|D","৬১|A-","৪২|A+","৩৭|D"] },
-      { merit: "১৭তম", name: "মুশফিকা নুর নাবা", roll: "২১", total: "৫১৫", gpa: "২.৩৮", cat: "মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", m: ["৪৫|C","৪৯|C","৩৩|D","৭১|A","৭২|A","৩১|A-","৩৩|D","১৮|D","৪১|C","৫২|B","৩৭|A","৩৩|D"] },
-      { merit: "১৮তম", name: "জান্নাতুল মাওয়া", roll: "২৪", total: "৪৯৮", gpa: "২.৩৮", cat: "মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", m: ["৪৬|C","৬৬|A-","৪০|C","৪৮|C","৫৪|B","২৪|C","৩৩|D","২৫|B","৩৫|D","৫০|B","৩৭|A","৪০|C"] },
-      { merit: "১৯তম", name: "জিনিয়া মাহবুবা", roll: "২৯", total: "৫১০", gpa: "২.২৫", cat: "মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)", m: ["৪৬|C","৫৭|B","৩৬|D","৪০|C","৬৮|A-","৩০|A-","৩৬|D","১৯|D","৪৬|C","৫৯|B","৩৭|A","৩৬|D"] },
-
-      { merit: "২০তম", name: "মোছাম্মদ মরজান", roll: "২০", total: "৬৪০", gpa: "০.০০", cat: "১ম বিবেচনা", m: ["৭৯|A","৯৭|A+","৭৫|A","৩৭|D","৫১|B","৪৫|A+","৫০|B","৩৫|A","৬০|A-","৪৮|C","৪৩|A+","২০|F"] },
-      { merit: "২১তম", name: "তাহছিনা আক্তার", roll: "৩১", total: "৫৯৫", gpa: "০.০০", cat: "১ম বিবেচনা", m: ["৫৭|B","৮০|A+","৫৮|B","৬৩|A-","৫৭|B","৩৯|A","৬৯|A-","২৪|C","২৪|F","৪৯|C","১৭|D","৫৮|B"] },
-      { merit: "২২তম", name: "আনিকা আক্তার", roll: "২৫", total: "৫৬৯", gpa: "০.০০", cat: "১ম বিবেচনা", m: ["৪১|C","৬৮|A-","৩৮|D","৫৭|B","৮৪|A+","৪০|A+","৪৩|C","২১|C","২৭|F","৫৭|B","৪২|A+","৫১|B"] },
-      { merit: "২৩তম", name: "মোছাম্মদ উনাইসা", roll: "২৩", total: "৫৫৭", gpa: "০.০০", cat: "১ম বিবেচনা", m: ["৪৭|C","৬৫|A-","৩৫|D","৪৫|C","৮১|A+","৪০|A+","৪৯|C","২৩|C","২৭|F","৬২|A-","৩৩|A-","৫০|B"] },
-      { merit: "২৪তম", name: "রামিচা আনজু মাইসা", roll: "১৫", total: "৫৩৮", gpa: "০.০০", cat: "১ম বিবেচনা", m: ["৫৫|B","৭৫|A","৩৩|D","৪৬|C","৮০|A+","৩৬|A","৩৭|D","২২|C","২৬|F","৩৩|D","৪১|A+","৫৪|B"] },
-      { merit: "২৫তম", name: "নাজিফা খানম", roll: "৩৪", total: "৫৩১", gpa: "০.০০", cat: "১ম বিবেচনা", m: ["৪৪|C","৭৩|A","৩৮|D","৭১|A","৭৫|A","৪০|A+","৩৩|D","১৭|D","১৬|F","৪১|C","৪০|A+","৪৩|C"] },
-      { merit: "২৬তম", name: "নওরিন জান্নাত", roll: "৩৩", total: "৫১৬", gpa: "০.০০", cat: "১ম বিবেচনা", m: ["৫২|B","৭৩|A","৩৩|D","৭৫|A","৫২|B","৩৭|A","৩৩|D","১৭|D","২৬|F","৪২|C","৩৫|A","৪১|C"] },
-      { merit: "২৭তম", name: "মোমতাহিনা ছিদ্দিকা নুস্পা", roll: "১৯", total: "৪৭৪", gpa: "০.০০", cat: "১ম বিবেচনা", m: ["৫২|B","৪১|C","৩৭|D","৫০|B","৫৫|B","৪০|A+","৩৪|D","১৭|D","২০|F","৪৮|C","৩৮|A","৪২|C"] },
-      { merit: "২৮তম", name: "নুসরাত জাহান", roll: "৩০", total: "৪৩৩", gpa: "০.০০", cat: "১ম বিবেচনা", m: ["৩৮|D","৪৭|C","৩৩|D","৪০|C","৫৯|B","২৮|B","৪২|C","১২|F","৩৩|D","৩৩|D","৩৫|A","৩৩|D"] },
-      { merit: "২৯তম", name: "তাসফিয়া সুলতানা", roll: "৪০", total: "৪১৪", gpa: "০.০০", cat: "১ম বিবেচনা", m: ["৩৭|D","৫৩|B","৩৩|D","৪৭|C","৩৬|D","১৯|D","৩৩|D","১৯|D","৩৬|D","২৫|F","৩৪|A-","৪২|C"] },
-
-      { merit: "৩০তম", name: "ফারিয়া তারান্নুম ইসমা", roll: "১২", total: "৫৬১", gpa: "০.০০", cat: "২য় বিবেচনা", m: ["৫৫|B","৭৩|A","৬৩|A-","৮০|A+","৭৭|A","৩৭|A","৪৭|C","১৮|D","২২|F","৪৭|C","৪২|A+","অনুপস্থিত|F"] },
-      { merit: "৩১তম", name: "নুরবী বিনতে নুরন্নবী", roll: "২৮", total: "৫৫০", gpa: "০.০০", cat: "২য় বিবেচনা", m: ["৪৬|C","৬৮|A-","৪২|C","৫৮|B","৮৫|A+","৩৮|A","৪৭|C","১২|F","১৬|F","৫১|B","৩৫|A","৫২|B"] },
-      { merit: "৩২তম", name: "তাসনিম নাওয়ার নওশিন", roll: "১৭", total: "৪৬৯", gpa: "০.০০", cat: "২য় বিবেচনা", m: ["৫৮|B","৬৪|A-","২৪|F","৪০|C","৩৮|D","৪২|A+","৩৭|D","২২|C","১৮|F","৩৩|D","১৯|D","৭৪|A"] },
-      { merit: "৩৩তম", name: "রেশমিন মুনতাহা", roll: "৩৫", total: "৪৬৯", gpa: "০.০০", cat: "২য় বিবেচনা", m: ["৪৩|C","৬২|A-","৩৪|D","৪২|C","৮১|A+","৪১|A+","৩৪|D","১১|F","৩|F","৩৮|D","৩৫|A","৪৫|C"] },
-      { merit: "৩৪তম", name: "তাহিয়া আলম", roll: "৩৭", total: "৪৬১", gpa: "০.০০", cat: "২য় বিবেচনা", m: ["২৯|F","৫০|B","৩৩|D","৫৩|B","৬৩|A-","৪১|A+","৩৯|D","১৭|D","১৪|F","৩৯|D","৩৮|A","৪৫|C"] },
-      { merit: "৩৫তম", name: "জান্নাতুল নাঈম সোহা", roll: "৮৭", total: "৪৫৭", gpa: "০.০০", cat: "২য় বিবেচনা", m: ["৪১|C","৫৭|B","৩৮|D","৫১|B","৩৫|D","৩৭|A","৫১|B","৯|F","১৫|F","৫৬|B","৩২|A-","৩৫|D"] },
-      { merit: "৩৬তম", name: "আয়শা ছিদ্দকা জেনি", roll: "৪১", total: "৪৩৮", gpa: "০.০০", cat: "২য় বিবেচনা", m: ["২৩|F","৫৩|B","৩৩|D","৪১|C","৬১|A-","৩২|A-","৩৩|D","১৭|D","২৫|F","৪৫|C","৩৩|A-","৪২|C"] },
-      { merit: "৩৭তম", name: "আমরিন বিনতে কামাল", roll: "২৭", total: "৪১৬", gpa: "০.০০", cat: "২য় বিবেচনা", m: ["৩৯|D","৪১|C","৩৩|D","৫০|B","৫০|B","৩৬|A","৩৩|D","১৮|D","১০|F","২৬|F","৩৬|A","৪৪|C"] },
-      { merit: "৩৮তম", name: "নাজিফা সুলতানা", roll: "৩৯", total: "৪১৫", gpa: "০.০০", cat: "২য় বিবেচনা", m: ["৩৭|D","৬৫|A-","৩৩|D","৩৩|D","৫৫|B","২৭|B","৩৯|D","১২|F","১৬|F","৩৩|D","২০|C","৪৫|C"] },
-      { merit: "৩৯তম", name: "সাহাফিয়া আফরিন", roll: "৪৯", total: "৪১৫", gpa: "০.০০", cat: "২য় বিবেচনা", m: ["২৩|F","৫৬|B","১৩|F","৩৩|D","৫০|B","৩৮|A","৩৮|D","১৯|D","৩৩|D","৪১|C","৩৪|A-","৩৭|D"] },
-      { merit: "৪০তম", name: "হুরে জান্নাত তাবাচ্ছুম", roll: "৪৬", total: "৪১৪", gpa: "০.০০", cat: "২য় বিবেচনা", m: ["৩৬|D","৪৭|C","১৬|F","৩৩|D","৪৬|C","৩১|A-","২৪|F","২২|C","৪৬|C","৪৩|C","৩০|A-","৪০|C"] },
-      { merit: "৪১তম", name: "মিফতাহুল জান্নাত", roll: "৪৩", total: "৪০৯", gpa: "০.০০", cat: "২য় বিবেচনা", m: ["৩৯|D","৪৭|C","৩৬|D","২১|F","৪১|C","৩৫|A","৪০|C","১৩|F","৩৮|D","৩৩|D","৩১|A-","৩৫|D"] },
-      { merit: "৪২তম", name: "নাওশিন ফারহানা", roll: "৪৮", total: "৪০৪", gpa: "০.০০", cat: "২য় বিবেচনা", m: ["৪২|C","৫৯|B","৮|F","৩৩|D","৪৩|C","৩৩|A-","৩৯|D","১২|F","৩৫|D","৩৩|D","৩৪|A-","৩৩|D"] },
-      { merit: "৪৩তম", name: "তাহরিমা আফরিন", roll: "৬৪", total: "৩৮৮", gpa: "০.০০", cat: "২য় বিবেচনা", m: ["৩৫|D","৪৪|C","৩৩|D","৪০|C","৫৯|B","৩১|A-","৩৩|D","৬|F","১০|F","৩৩|D","৩১|A-","৩৩|D"] },
-      { merit: "৪৪তম", name: "মিফতাহুল জান্নাত", roll: "৪৪", total: "৩৬৬", gpa: "০.০০", cat: "২য় বিবেচনা", m: ["৩৬|D","৩৭|D","৩৩|D","৩৩|D","৬৩|A-","১৭|D","৩৩|D","৩|F","১২|F","৩৩|D","৩৩|A-","৩৩|D"] },
-
-      { merit: "৪৫তম", name: "ফারিয়া আলম", roll: "৩৮", total: "৪৫৪", gpa: "০.০০", cat: "৩য় বিবেচনা", m: ["৩২|F","৬১|A-","৩৩|D","৩৮|D","৬৮|A-","৩৩|A-","৩৫|D","৯|F","২০|F","৩৩|D","৩৪|A-","৫৮|B"] },
-      { merit: "৪৬তম", name: "মিফতাহুল জান্নাত তোফা", roll: "৪৫", total: "৪৩১", gpa: "০.০০", cat: "৩য় বিবেচনা", m: ["৩৮|D","৪৬|C","১৬|F","৩৫|D","৭০|A","৩৫|A","৩৩|D","৬|F","১৮|F","৫০|B","৩৯|A","৪৫|C"] },
-      { merit: "৪৭তম", name: "হুমাইরা জান্নাত", roll: "৭২", total: "৩৮৫", gpa: "০.০০", cat: "৩য় বিবেচনা", m: ["৩৮|D","৪৮|C","১৫|F","৩৩|D","৫৯|B","২৬|B","৩৩|D","১১|F","১৪|F","৪৩|C","২১|C","৪৪|C"] },
-      { merit: "৪৮তম", name: "আরিফা জান্নাত সোহা", roll: "১৬", total: "৩৭১", gpa: "০.০০", cat: "৩য় বিবেচনা", m: ["৪৭|C","৪০|C","১৩|F","৩৮|D","৩৪|D","২৪|C","৩৪|D","২১|C","৩৩|D","২৫|F","৩৯|A","২৩|F"] },
-      { merit: "৪৯তম", name: "নুসরাত লামিয়া", roll: "৫৫", total: "৩৭০", gpa: "০.০০", cat: "৩য় বিবেচনা", m: ["৩৮|D","৫৫|B","৩৩|D","৩৩|D","৫১|B","২৭|B","৩৩|D","৩|F","১২|F","১৮|F","৩৪|A-","৩৩|D"] },
-
-      { merit: "৫০তম", name: "জান্নাতুল মাওয়া", roll: "৫৮", total: "৩৭৭", gpa: "০.০০", cat: "বিশেষ বিবেচনা", m: ["৩২|F","৫১|B","৪৪|C","৩৭|D","৫৫|B","২৩|C","৩৩|D","৯|F","১২|F","৩৩|D","১৫|F","৩৩|D"] },
-      { merit: "৫১তম", name: "ফারিয়া জান্নাত", roll: "৪৭", total: "৩৫৪", gpa: "০.০০", cat: "বিশেষ বিবেচনা", m: ["২৬|F","৪১|C","১৫|F","১৬|F","৪৭|C","২৮|B","৩৬|D","৯|F","৩৯|D","৩৩|D","২৭|B","৩৭|D"] },
-      { merit: "৫২তম", name: "তাকিয়া সোলতানা", roll: "৫৯", total: "৩৫৩", gpa: "০.০০", cat: "বিশেষ বিবেচনা", m: ["৩০|F","৩৯|D","৩৬|D","৩৩|D","৪১|C","৩১|A-","২৩|F","৬|F","১৯|F","৩৩|D","২৯|B","৩৩|D"] },
-      { merit: "৫৩তম", name: "উম্মে সালমা", roll: "৫৭", total: "৩৪৪", gpa: "০.০০", cat: "বিশেষ বিবেচনা", m: ["২৯|F","৩৪|D","৩৪|D","৪৮|C","৪৯|C","২০|C","২৪|F","১|F","১১|F","৩৩|D","২৮|B","৩৩|D"] },
-      { merit: "৫৪তম", name: "জান্নাতুল ফাতেমা", roll: "৬১", total: "৩৩১", gpa: "০.০০", cat: "বিশেষ বিবেচনা", m: ["৩৫|D","৪১|C","৮|F","৩৩|D","৩৪|D","২৩|C","২৬|F","১২|F","৩৩|D","২৭|F","২৬|B","৩৩|D"] },
-      { merit: "৫৫তম", name: "মোছাম্মদ মুজদালিফা", roll: "৩৬", total: "৩২১", gpa: "০.০০", cat: "বিশেষ বিবেচনা", m: ["৩৪|D","৩৪|D","৩৩|D","৪২|C","৫২|B","৪০|A+","অনুপস্থিত|F","অনুপস্থিত|F","১৩|F","অনুপস্থিত|F","৩৮|A","৩৫|D"] },
-      { merit: "৫৬তম", name: "আতকিয়া মুকাররমা রাইফা", roll: "৪২", total: "৩৭০", gpa: "০.০০", cat: "বিশেষ বিবেচনা", m: ["২০|F","৪৮|C","৮|F","২০|F","৭৮|A","২৩|C","২৫|F","৪|F","৪২|C","৩৮|D","৩১|A-","৩৩|D"] },
-      { merit: "৫৭তম", name: "আদিবা আহমদ", roll: "৫২", total: "৩৫০", gpa: "০.০০", cat: "বিশেষ বিবেচনা", m: ["৩৬|D","৪৬|C","৩৩|D","১৯|F","৫০|B","৩১|A-","২৩|F","৬|F","১৭|F","৪৩|C","১২|F","৩৪|D"] },
-      { merit: "৫৮তম", name: "জান্নাতুল মাওয়া", roll: "৫৩", total: "৩৩৭", gpa: "০.০০", cat: "বিশেষ বিবেচনা", m: ["৩১|F","৩৭|D","৩৩|D","৪২|C","৩৩|D","২৪|C","২৩|F","৮|F","১৬|F","২৭|F","২৭|B","৩৬|D"] },
-      { merit: "৫৯তম", name: "রাইসা বিনতে শাহনেয়াজ", roll: "৫৪", total: "৩২৮", gpa: "০.০০", cat: "বিশেষ বিবেচনা", m: ["২৬|F","৪২|C","২০|F","৩৩|D","৪৬|C","২৭|B","৩৩|D","৫|F","১৫|F","১১|F","৩৬|A","৩৪|D"] },
-      { merit: "৬০তম", name: "নাজিহা সোলতানা", roll: "৫৬", total: "৩১৯", gpa: "০.০০", cat: "বিশেষ বিবেচনা", m: ["৩৩|D","৪১|C","২০|F","৩৩|D","৩৬|D","২০|C","৩৩|D","৩|F","১৭|F","২৫|F","৩২|A-","২৬|F"] },
-      { merit: "৬১তম", name: "জান্নাতুল মাওয়া", roll: "৭১", total: "৩০১", gpa: "০.০০", cat: "বিশেষ বিবেচনা", m: ["৪০|C","৩৬|D","১৮|F","৩৫|D","৪০|C","১৯|D","১৯|F","৫|F","৭|F","২৫|F","২৪|C","৩৩|D"] }
-    ];
-
-    const bnToEnDigits = (str) => {
-      const map = { "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4", "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9" };
-      return String(str).replace(/[০-৯]/g, (d) => map[d]);
-    };
-
-    const normalizeRoll = (str) => {
-      const en = bnToEnDigits(str).trim();
-      if (!/^\d+$/.test(en)) return en;
-      return String(parseInt(en, 10));
-    };
-
-    const yearSelect = document.getElementById("yearSelect");
-    const classSelect = document.getElementById("classSelect");
-    const rollInput = document.getElementById("rollInput");
-    const marksheetWrapper = document.getElementById("marksheetWrapper");
-    const errorBox = document.getElementById("errorBox");
-
-    function searchResult(e) {
-      e.preventDefault();
-
-      const selectedYear = yearSelect.value;
-      const selectedYearText = yearSelect.options[yearSelect.selectedIndex].text;
-      const selectedClass = classSelect.value;
-      const selectedClassText = classSelect.options[classSelect.selectedIndex].text;
-
-      const rawRoll = rollInput.value.trim();
-      const targetRoll = normalizeRoll(rawRoll);
-
-      marksheetWrapper.className = "marksheet-wrapper";
-      errorBox.className = "message-box";
-
-      if (!targetRoll) {
-        errorBox.textContent = "অনুগ্রহ করে আপনার রোল নম্বর লিখুন।";
-        errorBox.classList.add("show");
-        return;
-      }
-
-      if (selectedYear !== "2026" || selectedClass !== "class8") {
-        errorBox.textContent = `${selectedYearText} সালের "${selectedClassText}"-এর ফলাফল এখনো প্রকাশিত হয়নি।`;
-        errorBox.classList.add("show");
-        return;
-      }
-
-      const student = class8Data2026.find((s) => normalizeRoll(s.roll) === targetRoll);
-
-      if (!student) {
-        errorBox.textContent = `দুঃখিত! ${selectedClassText} (${selectedYearText})-এ রোল নম্বর "${rawRoll}"-এর কোনো মার্কশিট প্রকাশিত তালিকায় পাওয়া যায়নি।`;
-        errorBox.classList.add("show");
-        return;
-      }
-
-      document.getElementById("msExamTitle").textContent = `বার্ষিক পরীক্ষা — শিক্ষাবর্ষ ${selectedYearText}`;
-      document.getElementById("msName").textContent = student.name;
-      document.getElementById("msClass").textContent = selectedClassText;
-      document.getElementById("msRoll").textContent = student.roll;
-      document.getElementById("msMerit").textContent = student.merit;
-      document.getElementById("msTotal").textContent = student.total;
-      document.getElementById("msGpa").textContent = student.gpa;
-
-      const tbody = document.getElementById("msSubjectsBody");
-      tbody.innerHTML = subjectsMeta
-        .map((sub, i) => {
-          const [marks, grade] = student.m[i].split("|");
-          const gradeClass = grade === "F" ? "grade-f" : (grade === "A+" ? "grade-aplus" : "");
-          return `
-            <tr>
-              <td class="sub-name">${sub[0]}</td>
-              <td>${sub[1]}</td>
-              <td>${marks}</td>
-              <td class="${gradeClass}">${grade}</td>
-            </tr>
-          `;
-        })
-        .join("");
-
-      const isPass = student.gpa !== "০.০০";
-      const statusEl = document.getElementById("msStatus");
-      statusEl.textContent = student.cat;
-      statusEl.className = "status-pill " + (isPass ? "pill-pass" : "pill-warn");
-
-      marksheetWrapper.classList.add("show");
-    }
-
-    function clearSearch() {
-      rollInput.value = "";
-      marksheetWrapper.className = "marksheet-wrapper";
-      errorBox.className = "message-box";
-      rollInput.focus();
-    }
-  </script>
+<div class="container">
+<div class="top-banner"><h1>সূফী ফতেহ আলী ওয়াইসী মহিলা আলিম মাদ্রাসা</h1><p>মল্লিক সোবহান, লোহাগাড়া, চট্টগ্রাম।</p><div class="portal-title">অনলাইন ফলাফল ও বিষয়ভিত্তিক মার্কশিট পোর্টাল</div></div>
+<form class="search-box" onsubmit="searchResult(event)">
+<div class="form-grid">
+<div class="form-group"><label>পরীক্ষার সাল</label><select id="yearSelect"><option value="2026" selected>২০২৬</option><option value="2025">২০২৫</option></select></div>
+<div class="form-group"><label>শ্রেণি</label><select id="classSelect"><option value="class6">দাখিল ৬ষ্ঠ</option><option value="class7">দাখিল ৭ম</option><option value="class8" selected>দাখিল ৮ম</option><option value="class9">দাখিল ৯ম</option><option value="class10">দাখিল ১০ম</option></select></div>
+<div class="form-group"><label>রোল নম্বর</label><input type="text" id="rollInput" placeholder="যেমন: ০১ বা 1" inputmode="numeric" /></div>
+</div><button type="submit" class="btn">মার্কশিট দেখুন</button>
+</form>
+<div id="errorBox" class="message-box"></div>
+<div id="marksheetWrapper" class="marksheet-wrapper"><div class="marksheet-inner">
+<div class="ms-header"><h2>সূফী ফতেহ আলী ওয়াইসী মহিলা আলিম মাদ্রাসা</h2><div class="sub">পরীক্ষার নম্বরপত্র / মার্কশিট</div><div class="exam" id="msExamTitle">বার্ষিক পরীক্ষা — শিক্ষাবর্ষ ২০২৬</div></div>
+<div class="student-meta"><div><strong>শিক্ষার্থীর নাম:</strong> <span id="msName"></span></div><div><strong>শ্রেণি:</strong> <span id="msClass"></span></div><div><strong>রোল:</strong> <span id="msRoll"></span></div><div><strong>মেধাক্রম:</strong> <span id="msMerit"></span></div></div>
+<table class="marks-table"><thead><tr><th>বিষয়</th><th>পূর্ণমান</th><th>প্রাপ্ত নম্বর</th><th>গ্রেড</th></tr></thead><tbody id="msSubjectsBody"></tbody><tfoot><tr class="total-row"><td class="sub-name">মোট</td><td>১০৫০</td><td id="msTotal"></td><td></td></tr></tfoot></table>
+<div class="gpa-summary"><div>GPA: <span id="msGpa"></span></div><span id="msStatus" class="status-pill"></span></div>
+<div class="signatures" id="signaturesBlock">
+<div class="sig-box"><img src="teacher.jpg" class="sig-img"><div class="sig-line">শ্রেণি শিক্ষকের স্বাক্ষর</div><div class="sig-date">তারিখ: ২৪/১২/২০২৬ ইং</div></div>
+<div class="sig-box"><img src="principal.jpg" class="sig-img-principal"><div class="sig-line">অধ্যক্ষের স্বাক্ষর</div><div class="sig-date">তারিখ: ২৪/১২/২০২৬ ইং</div><div class="seal-text">অধ্যক্ষ<br>সূফী ফতেহ আলী ওয়াইসী মহিলা আলিম মাদ্রাসা<br>মল্লিক সোবহান, লোহাগাড়া, চট্টগ্রাম<br>EIN-104587, Code-20368<br>INDEX-C015535, OM: 01818-532310</div></div>
+</div>
+</div><div class="card-actions"><button type="button" class="btn print-btn" onclick="window.print()">মার্কশিট প্রিন্ট / PDF</button><button type="button" class="btn secondary" onclick="clearSearch()">অন্য রোল খুঁজুন</button></div></div>
+<footer>সূফী ফতেহ আলী ওয়াইসী মহিলা আলিম মাদ্রাসা - মল্লিক সোবহান, লোহাগাড়া, চট্টগ্রাম।</footer>
+</div>
+<script>
+const subjectsMeta=[["কুরআন মাজিদ ও তাজভিদ","১০০"],["আকাইদ ও ফিকহ","১০০"],["আরবি ১ম পত্র","১০০"],["আরবি ২য় পত্র","১০০"],["বাংলা ১ম পত্র","১০০"],["বাংলা ২য় পত্র","৫০"],["ইংরেজি ১ম পত্র","১০০"],["ইংরেজি ২য় পত্র","৫০"],["গণিত","১০০"],["বিজ্ঞান","১০০"],["আইসিটি","৫০"],["বাংলাদেশ ও বিশ্ব পরিচয়","১০০"]];
+const class8Data2026=[
+{merit:"১ম",name:"সিরাজুম মনিরা",roll:"০১",total:"৯৩৮",gpa:"৪.৮৩",cat:"মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)",m:["৯৪|A+","৯৮|A+","৯৩|A+","৯৭|A+","৯৩|A+","৪৭|A+","৮০|A+","৩৯|A","৮৪|A+","৯৬|A+","৪৭|A+","৭০|A"]},
+{merit:"২য়",name:"সোমাইয়া জাহান রিহাম",roll:"০৮",total:"৮৮৬",gpa:"৪.৭৯",cat:"মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)",m:["৮৬|A+","৮৫|A+","৮৩|A+","৭৮|A","৯৩|A+","৪২|A+","৮৬|A+","৪২|A+","৯১|A+","৮৮|A+","৪৫|A+","৬৭|A-"]},
+{merit:"৩য়",name:"ছামিয়া জাহান রাওয়ান",roll:"০৯",total:"৮৬০",gpa:"৪.৭৫",cat:"মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)",m:["৮১|A+","৮৭|A+","৮২|A+","৮৩|A+","৮৫|A+","৪৫|A+","৭৫|A","৪৫|A+","৯৪|A+","৮৭|A+","৪৪|A+","৫২|B"]},
+{merit:"৪র্থ",name:"মাহফুজা নাহিন হেবা",roll:"০৫",total:"৮৭৬",gpa:"৪.৬৩",cat:"মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)",m:["৮৮|A+","৯৬|A+","৮৬|A+","৮৫|A+","৯২|A+","৪২|A+","৭৬|A","৩৯|A","৭০|A","৮৯|A+","৪৭|A+","৬৬|A-"]},
+{merit:"৫ম",name:"ফারিয়া ফাইরুজ",roll:"০২",total:"৮৭২",gpa:"৪.৫৮",cat:"মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)",m:["৭৮|A","৯৮|A+","৮৮|A+","৯২|A+","৮৪|A+","৪৪|A+","৭৭|A","৩৮|A","৭১|A","৮২|A+","৪৮|A+","৭২|A"]},
+{merit:"৬ষ্ঠ",name:"ওয়ারদাতুল জান্নাত জিকা",roll:"০৭",total:"৮৬৪",gpa:"৪.৫৮",cat:"মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)",m:["৯০|A+","৯৬|A+","৮৫|A+","৯০|A+","৯২|A+","৪২|A+","৭২|A","৩১|A-","৬২|A-","৯০|A+","৪৪|A+","৭০|A"]},
+{merit:"৭ম",name:"সাইমা সোলতানা",roll:"০৩",total:"৮০১",gpa:"৪.২৯",cat:"মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)",m:["৭৭|A","৯৬|A+","৮৬|A+","৮২|A+","৮৩|A+","৪৬|A+","৬৭|A-","৩৭|A","৬৫|A-","৬৫|A-","৪৭|A+","৫০|B"]},
+{merit:"৮ম",name:"জান্নাতুল ফেরদৌস",roll:"১০",total:"৭৬৫",gpa:"৪.০৮",cat:"মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)",m:["৬৫|A-","৯৪|A+","৬০|A-","৭৭|A","৯২|A+","৪০|A+","৬৪|A-","৩১|A-","৪৯|C","৮০|A+","৪৩|A+","৭০|A"]},
+{merit:"৯ম",name:"জাফরিন বেগম",roll:"০৪",total:"৭৪৫",gpa:"৪.০০",cat:"মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)",m:["৭২|A","৯৬|A+","৬২|A-","৭০|A","৬৭|A-","৪৪|A+","৭৭|A","৩৮|A","৫২|B","৭৪|A","৪৩|A+","৫০|B"]},
+{merit:"১০ম",name:"তাসফিয়া জান্নাত হামিম",roll:"১১",total:"৬৬৮",gpa:"৩.৪৬",cat:"মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)",m:["৫৬|B","৮০|A+","৫৫|B","৭০|A","৭৭|A","৩৭|A","৪২|C","১৮|D","৬২|A-","৬৬|A-","৪৩|A+","৬২|A-"]},
+{merit:"১১তম",name:"আজরিন",roll:"১৩",total:"৬১৭",gpa:"৩.০০",cat:"মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)",m:["৬৮|A-","৬৬|A-","৪০|C","৩৮|D","৬৯|A-","৩৩|A-","৩৫|D","১৭|D","৭০|A","৭০|A","৪০|A+","৭১|A"]},
+{merit:"১২তম",name:"সুরাইয়া জান্নাত সামি",roll:"১৪",total:"৫৮০",gpa:"২.৯৬",cat:"মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)",m:["৫৮|B","৭২|A","৩৫|D","৩৩|D","৮১|A+","৪০|A+","৪৮|C","২২|C","৩৩|D","৫৬|B","৪০|A+","৬২|A-"]},
+{merit:"১৩তম",name:"ইসফা আক্তার",roll:"২৬",total:"৫৭১",gpa:"২.৯২",cat:"মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)",m:["৩৭|D","৬২|A-","৩৩|D","৫৬|B","৬৩|A-","৪১|A+","৭৩|A","৩৯|A","৩৩|D","৪৬|C","৪১|A+","৪৭|C"]},
+{merit:"১৪তম",name:"ইসফা আক্তার",roll:"২২",total:"৫৯৫",gpa:"২.৭৯",cat:"মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)",m:["৫১|B","৮৫|A+","৩৭|D","৭৮|A","৭৮|A","৩৪|A-","৩৪|D","১৯|D","৩৫|D","৫৫|B","৩৫|A","৫৪|B"]},
+{merit:"১৫তম",name:"আফরিন সোলতানা",roll:"৩২",total:"৫৭২",gpa:"২.৭৯",cat:"মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)",m:["৫২|B","৬৭|A-","৪৫|C","৮০|A+","৬৪|A-","৩৫|A","৩৮|D","২১|C","৪৩|C","৪৭|C","৩৪|A-","৪৬|C"]},
+{merit:"১৬তম",name:"ফাতেমা জান্নাত তারিন",roll:"১৮",total:"৫২২",gpa:"২.৪২",cat:"মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)",m:["৪২|C","৬৩|A-","৩৫|D","৩৫|D","৭৬|A","৩৬|A","৩৭|D","২৪|C","৩৪|D","৬১|A-","৪২|A+","৩৭|D"]},
+{merit:"১৭তম",name:"মুশফিকা নুর নাবা",roll:"২১",total:"৫১৫",gpa:"২.৩৮",cat:"মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)",m:["৪৫|C","৪৯|C","৩৩|D","৭১|A","৭২|A","৩১|A-","৩৩|D","১৮|D","৪১|C","৫২|B","৩৭|A","৩৩|D"]},
+{merit:"১৮তম",name:"জান্নাতুল মাওয়া",roll:"২৪",total:"৪৯৮",gpa:"২.৩৮",cat:"মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)",m:["৪৬|C","৬৬|A-","৪০|C","৪৮|C","৫৪|B","২৪|C","৩৩|D","২৫|B","৩৫|D","৫০|B","৩৭|A","৪০|C"]},
+{merit:"১৯তম",name:"জিনিয়া মাহবুবা",roll:"২৯",total:"৫১০",gpa:"২.২৫",cat:"মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)",m:["৪৬|C","৫৭|B","৩৬|D","৪০|C","৬৮|A-","৩০|A-","৩৬|D","১৯|D","৪৬|C","৫৯|B","৩৭|A","৩৬|D"]},
+{merit:"২০তম",name:"মোছাম্মদ মরজান",roll:"২০",total:"৬৪০",gpa:"০.০০",cat:"১ম বিবেচনা",m:["৭৯|A","৯৭|A+","৭৫|A","৩৭|D","৫১|B","৪৫|A+","৫০|B","৩৫|A","৬০|A-","৪৮|C","৪৩|A+","২০|F"]},
+{merit:"২১তম",name:"তাহছিনা আক্তার",roll:"৩১",total:"৫৯৫",gpa:"০.০০",cat:"১ম বিবেচনা",m:["৫৭|B","৮০|A+","৫৮|B","৬৩|A-","৫৭|B","৩৯|A","৬৯|A-","২৪|C","২৪|F","৪৯|C","১৭|D","৫৮|B"]},
+{merit:"২২তম",name:"আনিকা আক্তার",roll:"২৫",total:"৫৬৯",gpa:"০.০০",cat:"১ম বিবেচনা",m:["৪১|C","৬৮|A-","৩৮|D","৫৭|B","৮৪|A+","৪০|A+","৪৩|C","২১|C","২৭|F","৫৭|B","৪২|A+","৫১|B"]},
+{merit:"২৩তম",name:"মোছাম্মদ উনাইসা",roll:"২৩",total:"৫৫৭",gpa:"০.০০",cat:"১ম বিবেচনা",m:["৪৭|C","৬৫|A-","৩৫|D","৪৫|C","৮১|A+","৪০|A+","৪৯|C","২৩|C","২৭|F","৬২|A-","৩৩|A-","৫০|B"]},
+{merit:"২৪তম",name:"রামিচা আনজু মাইসা",roll:"১৫",total:"৫৩৮",gpa:"০.০০",cat:"১ম বিবেচনা",m:["৫৫|B","৭৫|A","৩৩|D","৪৬|C","৮০|A+","৩৬|A","৩৭|D","২২|C","২৬|F","৩৩|D","৪১|A+","৫৪|B"]},
+{merit:"২৫তম",name:"নাজিফা খানম",roll:"৩৪",total:"৫৩১",gpa:"০.০০",cat:"১ম বিবেচনা",m:["৪৪|C","৭৩|A","৩৮|D","৭১|A","৭৫|A","৪০|A+","৩৩|D","১৭|D","১৬|F","৪১|C","৪০|A+","৪৩|C"]},
+{merit:"২৬তম",name:"নওরিন জান্নাত",roll:"৩৩",total:"৫১৬",gpa:"০.০০",cat:"১ম বিবেচনা",m:["৫২|B","৭৩|A","৩৩|D","৭৫|A","৫২|B","৩৭|A","৩৩|D","১৭|D","২৬|F","৪২|C","৩৫|A","৪১|C"]},
+{merit:"২৭তম",name:"মোমতাহিনা ছিদ্দিকা নুস্পা",roll:"১৯",total:"৪৭৪",gpa:"০.০০",cat:"১ম বিবেচনা",m:["৫২|B","৪১|C","৩৭|D","৫০|B","৫৫|B","৪০|A+","৩৪|D","১৭|D","২০|F","৪৮|C","৩৮|A","৪২|C"]},
+{merit:"২৮তম",name:"নুসরাত জাহান",roll:"৩০",total:"৪৩৩",gpa:"০.০০",cat:"১ম বিবেচনা",m:["৩৮|D","৪৭|C","৩৩|D","৪০|C","৫৯|B","২৮|B","৪২|C","১২|F","৩৩|D","৩৩|D","৩৫|A","৩৩|D"]},
+{merit:"২৯তম",name:"তাসফিয়া সুলতানা",roll:"৪০",total:"৪১৪",gpa:"০.০০",cat:"১ম বিবেচনা",m:["৩৭|D","৫৩|B","৩৩|D","৪৭|C","৩৬|D","১৯|D","৩৩|D","১৯|D","৩৬|D","২৫|F","৩৪|A-","৪২|C"]},
+{merit:"৩০তম",name:"ফারিয়া তারান্নুম ইসমা",roll:"১২",total:"৫৬১",gpa:"০.০০",cat:"২য় বিবেচনা",m:["৫৫|B","৭৩|A","৬৩|A-","৮০|A+","৭৭|A","৩৭|A","৪৭|C","১৮|D","২২|F","৪৭|C","৪২|A+","অনুপস্থিত|F"]},
+{merit:"৩১তম",name:"নুরবী বিনতে নুরন্নবী",roll:"২৮",total:"৫৫০",gpa:"০.০০",cat:"২য় বিবেচনা",m:["৪৬|C","৬৮|A-","৪২|C","৫৮|B","৮৫|A+","৩৮|A","৪৭|C","১২|F","১৬|F","৫১|B","৩৫|A","৫২|B"]},
+{merit:"৩২তম",name:"তাসনিম নাওয়ার নওশিন",roll:"১৭",total:"৪৬৯",gpa:"০.০০",cat:"২য় বিবেচনা",m:["৫৮|B","৬৪|A-","২৪|F","৪০|C","৩৮|D","৪২|A+","৩৭|D","২২|C","১৮|F","৩৩|D","১৯|D","৭৪|A"]},
+{merit:"৩৩তম",name:"রেশমিন মুনতাহা",roll:"৩৫",total:"৪৬৯",gpa:"০.০০",cat:"২য় বিবেচনা",m:["৪৩|C","৬২|A-","৩৪|D","৪২|C","৮১|A+","৪১|A+","৩৪|D","১১|F","৩|F","৩৮|D","৩৫|A","৪৫|C"]},
+{merit:"৩৪তম",name:"তাহিয়া আলম",roll:"৩৭",total:"৪৬১",gpa:"০.০০",cat:"২য় বিবেচনা",m:["২৯|F","৫০|B","৩৩|D","৫৩|B","৬৩|A-","৪১|A+","৩৯|D","১৭|D","১৪|F","৩৯|D","৩৮|A","৪৫|C"]},
+{merit:"৩৫তম",name:"জান্নাতুল নাঈম সোহা",roll:"৮৭",total:"৪৫৭",gpa:"০.০০",cat:"২য় বিবেচনা",m:["৪১|C","৫৭|B","৩৮|D","৫১|B","৩৫|D","৩৭|A","৫১|B","৯|F","১৫|F","৫৬|B","৩২|A-","৩৫|D"]},
+{merit:"৩৬তম",name:"আয়শা ছিদ্দকা জেনি",roll:"৪১",total:"৪৩৮",gpa:"০.০০",cat:"২য় বিবেচনা",m:["২৩|F","৫৩|B","৩৩|D","৪১|C","৬১|A-","৩২|A-","৩৩|D","১৭|D","২৫|F","৪৫|C","৩৩|A-","৪২|C"]},
+{merit:"৩৭তম",name:"আমরিন বিনতে কামাল",roll:"২৭",total:"৪১৬",gpa:"০.০০",cat:"২য় বিবেচনা",m:["৩৯|D","৪১|C","৩৩|D","৫০|B","৫০|B","৩৬|A","৩৩|D","১৮|D","১০|F","২৬|F","৩৬|A","৪৪|C"]},
+{merit:"৩৮তম",name:"নাজিফা সুলতানা",roll:"৩৯",total:"৪১৫",gpa:"০.০০",cat:"২য় বিবেচনা",m:["৩৭|D","৬৫|A-","৩৩|D","৩৩|D","৫৫|B","২৭|B","৩৯|D","১২|F","১৬|F","৩৩|D","২০|C","৪৫|C"]},
+{merit:"৩৯তম",name:"সাহাফিয়া আফরিন",roll:"৪৯",total:"৪১৫",gpa:"০.০০",cat:"২য় বিবেচনা",m:["২৩|F","৫৬|B","১৩|F","৩৩|D","৫০|B","৩৮|A","৩৮|D","১৯|D","৩৩|D","৪১|C","৩৪|A-","৩৭|D"]},
+{merit:"৪০তম",name:"হুরে জান্নাত তাবাচ্ছুম",roll:"৪৬",total:"৪১৪",gpa:"০.০০",cat:"২য় বিবেচনা",m:["৩৬|D","৪৭|C","১৬|F","৩৩|D","৪৬|C","৩১|A-","২৪|F","২২|C","৪৬|C","৪৩|C","৩০|A-","৪০|C"]},
+{merit:"৪১তম",name:"মিফতাহুল জান্নাত",roll:"৪৩",total:"৪০৯",gpa:"০.০০",cat:"২য় বিবেচনা",m:["৩৯|D","৪৭|C","৩৬|D","২১|F","৪১|C","৩৫|A","৪০|C","১৩|F","৩৮|D","৩৩|D","৩১|A-","৩৫|D"]},
+{merit:"৪২তম",name:"নাওশিন ফারহানা",roll:"৪৮",total:"৪০৪",gpa:"০.০০",cat:"২য় বিবেচনা",m:["৪২|C","৫৯|B","৮|F","৩৩|D","৪৩|C","৩৩|A-","৩৯|D","১২|F","৩৫|D","৩৩|D","৩৪|A-","৩৩|D"]},
+{merit:"৪৩তম",name:"তাহরিমা আফরিন",roll:"৬৪",total:"৩৮৮",gpa:"০.০০",cat:"২য় বিবেচনা",m:["৩৫|D","৪৪|C","৩৩|D","৪০|C","৫৯|B","৩১|A-","৩৩|D","৬|F","১০|F","৩৩|D","৩১|A-","৩৩|D"]},
+{merit:"৪৪তম",name:"মিফতাহুল জান্নাত",roll:"৪৪",total:"৩৬৬",gpa:"০.০০",cat:"২য় বিবেচনা",m:["৩৬|D","৩৭|D","৩৩|D","৩৩|D","৬৩|A-","১৭|D","৩৩|D","৩|F","১২|F","৩৩|D","৩৩|A-","৩৩|D"]},
+{merit:"৪৫তম",name:"ফারিয়া আলম",roll:"৩৮",total:"৪৫৪",gpa:"০.০০",cat:"৩য় বিবেচনা",m:["৩২|F","৬১|A-","৩৩|D","৩৮|D","৬৮|A-","৩৩|A-","৩৫|D","৯|F","২০|F","৩৩|D","৩৪|A-","৫৮|B"]},
+{merit:"৪৬তম",name:"মিফতাহুল জান্নাত তোফা",roll:"৪৫",total:"৪৩১",gpa:"০.০০",cat:"৩য় বিবেচনা",m:["৩৮|D","৪৬|C","১৬|F","৩৫|D","৭০|A","৩৫|A","৩৩|D","৬|F","১৮|F","৫০|B","৩৯|A","৪৫|C"]},
+{merit:"৪৭তম",name:"হুমাইরা জান্নাত",roll:"৭২",total:"৩৮৫",gpa:"০.০০",cat:"৩য় বিবেচনা",m:["৩৮|D","৪৮|C","১৫|F","৩৩|D","৫৯|B","২৬|B","৩৩|D","১১|F","১৪|F","৪৩|C","২১|C","৪৪|C"]},
+{merit:"৪৮তম",name:"আরিফা জান্নাত সোহা",roll:"১৬",total:"৩৭১",gpa:"০.০০",cat:"৩য় বিবেচনা",m:["৪৭|C","৪০|C","১৩|F","৩৮|D","৩৪|D","২৪|C","৩৪|D","২১|C","৩৩|D","২৫|F","৩৯|A","২৩|F"]},
+{merit:"৪৯তম",name:"নুসরাত লামিয়া",roll:"৫৫",total:"৩৭০",gpa:"০.০০",cat:"৩য় বিবেচনা",m:["৩৮|D","৫৫|B","৩৩|D","৩৩|D","৫১|B","২৭|B","৩৩|D","৩|F","১২|F","১৮|F","৩৪|A-","৩৩|D"]},
+{merit:"৫০তম",name:"জান্নাতুল মাওয়া",roll:"৫৮",total:"৩৭৭",gpa:"০.০০",cat:"বিশেষ বিবেচনা",m:["৩২|F","৫১|B","৪৪|C","৩৭|D","৫৫|B","২৩|C","৩৩|D","৯|F","১২|F","৩৩|D","১৫|F","৩৩|D"]},
+{merit:"৫১তম",name:"ফারিয়া জান্নাত",roll:"৪৭",total:"৩৫৪",gpa:"০.০০",cat:"বিশেষ বিবেচনা",m:["২৬|F","৪১|C","১৫|F","১৬|F","৪৭|C","২৮|B","৩৬|D","৯|F","৩৯|D","৩৩|D","২৭|B","৩৭|D"]},
+{merit:"৫২তম",name:"তাকিয়া সোলতানা",roll:"৫৯",total:"৩৫৩",gpa:"০.০০",cat:"বিশেষ বিবেচনা",m:["৩০|F","৩৯|D","৩৬|D","৩৩|D","৪১|C","৩১|A-","২৩|F","৬|F","১৯|F","৩৩|D","২৯|B","৩৩|D"]},
+{merit:"৫৩তম",name:"উম্মে সালমা",roll:"৫৭",total:"৩৪৪",gpa:"০.০০",cat:"বিশেষ বিবেচনা",m:["২৯|F","৩৪|D","৩৪|D","৪৮|C","৪৯|C","২০|C","২৪|F","১|F","১১|F","৩৩|D","২৮|B","৩৩|D"]},
+{merit:"৫৪তম",name:"জান্নাতুল ফাতেমা",roll:"৬১",total:"৩৩১",gpa:"০.০০",cat:"বিশেষ বিবেচনা",m:["৩৫|D","৪১|C","৮|F","৩৩|D","৩৪|D","২৩|C","২৬|F","১২|F","৩৩|D","২৭|F","২৬|B","৩৩|D"]},
+{merit:"৫৫তম",name:"মোছাম্মদ মুজদালিফা",roll:"৩৬",total:"৩২১",gpa:"০.০০",cat:"বিশেষ বিবেচনা",m:["৩৪|D","৩৪|D","৩৩|D","৪২|C","৫২|B","৪০|A+","অনুপস্থিত|F","অনুপস্থিত|F","১৩|F","অনুপস্থিত|F","৩৮|A","৩৫|D"]},
+{merit:"৫৬তম",name:"আতকিয়া মুকাররমা রাইফা",roll:"৪২",total:"৩৭০",gpa:"০.০০",cat:"বিশেষ বিবেচনা",m:["২০|F","৪৮|C","৮|F","২০|F","৭৮|A","২৩|C","২৫|F","৪|F","৪২|C","৩৮|D","৩১|A-","৩৩|D"]},
+{merit:"৫৭তম",name:"আদিবা আহমদ",roll:"৫২",total:"৩৫০",gpa:"০.০০",cat:"বিশেষ বিবেচনা",m:["৩৬|D","৪৬|C","৩৩|D","১৯|F","৫০|B","৩১|A-","২৩|F","৬|F","১৭|F","৪৩|C","১২|F","৩৪|D"]},
+{merit:"৫৮তম",name:"জান্নাতুল মাওয়া",roll:"৫৩",total:"৩৩৭",gpa:"০.০০",cat:"বিশেষ বিবেচনা",m:["৩১|F","৩৭|D","৩৩|D","৪২|C","৩৩|D","২৪|C","২৩|F","৮|F","১৬|F","২৭|F","২৭|B","৩৬|D"]},
+{merit:"৫৯তম",name:"রাইসা বিনতে শাহনেয়াজ",roll:"৫৪",total:"৩২৮",gpa:"০.০০",cat:"বিশেষ বিবেচনা",m:["২৬|F","৪২|C","২০|F","৩৩|D","৪৬|C","২৭|B","৩৩|D","৫|F","১৫|F","১১|F","৩৬|A","৩৪|D"]},
+{merit:"৬০তম",name:"নাজিহা সোলতানা",roll:"৫৬",total:"৩১৯",gpa:"০.০০",cat:"বিশেষ বিবেচনা",m:["৩৩|D","৪১|C","২০|F","৩৩|D","৩৬|D","২০|C","৩৩|D","৩|F","১৭|F","২৫|F","৩২|A-","২৬|F"]},
+{merit:"৬১তম",name:"জান্নাতুল মাওয়া",roll:"৭১",total:"৩০১",gpa:"০.০০",cat:"বিশেষ বিবেচনা",m:["৪০|C","৩৬|D","১৮|F","৩৫|D","৪০|C","১৯|D","১৯|F","৫|F","৭|F","২৫|F","২৪|C","৩৩|D"]}
+];
+const bnToEnDigits=(s)=>{const m={"০":"0","১":"1","২":"2","৩":"3","৪":"4","৫":"5","৬":"6","৭":"7","৮":"8","৯":"9"};return String(s).replace(/[০-৯]/g,d=>m[d])};
+const normalizeRoll=(s)=>{const en=bnToEnDigits(s).trim();if(!/^\d+$/.test(en))return en;return String(parseInt(en,10))};
+const yearSelect=document.getElementById("yearSelect"),classSelect=document.getElementById("classSelect"),rollInput=document.getElementById("rollInput"),marksheetWrapper=document.getElementById("marksheetWrapper"),errorBox=document.getElementById("errorBox");
+function searchResult(e){e.preventDefault();const selectedYear=yearSelect.value,selectedYearText=yearSelect.options[yearSelect.selectedIndex].text,selectedClass=classSelect.value,selectedClassText=classSelect.options[classSelect.selectedIndex].text,rawRoll=rollInput.value.trim(),targetRoll=normalizeRoll(rawRoll);marksheetWrapper.className="marksheet-wrapper";errorBox.className="message-box";if(!targetRoll){errorBox.textContent="অনুগ্রহ করে আপনার রোল নম্বর লিখুন।";errorBox.classList.add("show");return}if(selectedYear!=="2026"||selectedClass!=="class8"){errorBox.textContent=`${selectedYearText} সালের "${selectedClassText}"-এর ফলাফল এখনো প্রকাশিত হয়নি।`;errorBox.classList.add("show");return}const student=class8Data2026.find(s=>normalizeRoll(s.roll)===targetRoll);if(!student){errorBox.textContent=`দুঃখিত! ${selectedClassText} (${selectedYearText})-এ রোল নম্বর "${rawRoll}"-এর কোনো মার্কশিট পাওয়া যায়নি।`;errorBox.classList.add("show");return}document.getElementById("msExamTitle").textContent=`বার্ষিক পরীক্ষা — শিক্ষাবর্ষ ${selectedYearText}`;document.getElementById("msName").textContent=student.name;document.getElementById("msClass").textContent=selectedClassText;document.getElementById("msRoll").textContent=student.roll;document.getElementById("msMerit").textContent=student.merit;document.getElementById("msTotal").textContent=student.total;document.getElementById("msGpa").textContent=student.gpa;const tbody=document.getElementById("msSubjectsBody");tbody.innerHTML=subjectsMeta.map((sub,i)=>{const[marks,grade]=student.m[i].split("|");const gc=grade==="F"?"grade-f":(grade==="A+"?"grade-aplus":"");return `<tr><td class="sub-name">${sub[0]}</td><td>${sub[1]}</td><td>${marks}</td><td class="${gc}">${grade}</td></tr>`}).join("");const isPass=student.gpa!=="০.০০";const statusEl=document.getElementById("msStatus");statusEl.textContent=student.cat;statusEl.className="status-pill "+(isPass?"pill-pass":"pill-warn");const allowedCats=["মেধাতালিকা (সকল বিষয়ে উত্তীর্ণ)","১ম বিবেচনা","২য় বিবেচনা","৩য় বিবেচনা","বিশেষ বিবেচনা"];document.getElementById("signaturesBlock").style.display=allowedCats.includes(student.cat)?"flex":"none";marksheetWrapper.classList.add("show")}
+function clearSearch(){rollInput.value="";marksheetWrapper.className="marksheet-wrapper";errorBox.className="message-box";rollInput.focus()}
+</script>
 </body>
 </html>
